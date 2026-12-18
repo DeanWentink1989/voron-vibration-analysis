@@ -10,7 +10,21 @@ Last updated: 2026-12-18. Items marked **TBC** are not confirmed yet.
 
 Old Voron 2.4 350 being rebuilt into a custom, much stiffer 4040 frame, running the LDO Monolith CNC AWD gantry with 9 mm belts and LDO Kraken V3 motors.
 
+## Targets
+
+From the earlier planning of the 100k acceleration build. These are goals to prove by test, not measured results.
+
+| Target | Value |
+|---|---|
+| Acceleration | 100,000 mm/s² |
+| Velocity | 750 mm/s |
+| Moving mass | 950 g (planning figure, not weighed yet) |
+
+That plan also listed 20T pulleys, 9 mm Gates belts, and 3 mm panels with a 1 mm cork gasket. Its controller (BTT Manta M8P v2 with a CM5) and drivers (BTT TMC5160 T Pro v1.0) have since changed to the Leviathan setup below.
+
 ## Frame (custom 4040 PG20, extrusion from Moduism, local)
+
+Full cut list, height chain, panel sizes and open decisions are in [`frame.md`](frame.md).
 
 | Item | Spec |
 |---|---|
@@ -58,10 +72,15 @@ Open: the 470 vs 490 decision, bolt stagger at the uprights, and the Moduism PG2
 | Item | Spec |
 |---|---|
 | Controller | LDO Leviathan v1.3 with the Leviathan extension board (confirmed 2026-12-18) |
-| Host | Raspberry Pi 4B (4 GB) |
-| Toolboard | EBB, Gen 1 v1.1 or v1.2 (TBC) on CAN |
+| Host | Raspberry Pi 4B (4 GB), mounted on the Leviathan, USB to the controller |
+| Toolboard | EBB, Gen 1 v1.1 or v1.2 (TBC) on CAN. An earlier note said EBB36 Gen 2, confirm which is fitted |
+| PSUs | LDO LCP300-24D5 for 24 V (also has a 5 V output, unused for now, may power LEDs later) and an LDO LCP 48 300 W for 48 V. Both selectors set to 230 V |
+| Bed | 650 W AC heater, switched by an SSR |
+| Fans | 4x 5015 bed fans, 1 exhaust fan (to be controlled from the chamber thermistor), CPAP (BTT/BIQU Eco Turbo kit), 2 electronics fans, plus a fan on the controller MCU. Fans are fixed or off during resonance tests |
 | Accelerometer | ADXL, bolted rigidly for each test, mount point recorded in every run |
 | Thermistors needed | 7: four motors, bed, chamber, hotend. Ports: 4 on the Leviathan, 2 on the extension, 1 on the EBB. Still one short. Options: drop one motor thermistor, or add a Pico as an extra MCU |
+
+**TBC:** the controller's 3.3 V rail failed earlier after the CPAP signal wires were connected with reversed polarity on FAN0 (jumper set to 5 V). Confirm whether that board was repaired or replaced, and that the Leviathan in the table above is the board in the machine now.
 
 ## Toolhead parts on hand
 
