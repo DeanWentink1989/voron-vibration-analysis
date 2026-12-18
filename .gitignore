@@ -1,0 +1,14 @@
+# Secrets, never commit these
+.env
+*.key
+*.token
+moonraker.secrets
+secrets.*
+*secret*
+
+# System and editor files
+.DS_Store
+Thumbs.db
+*.swp
+__pycache__/
+*.tmp
