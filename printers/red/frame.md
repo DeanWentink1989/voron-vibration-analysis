@@ -154,7 +154,7 @@ Method: the safest way is to cut the panels to size, clamp each one to the assem
 
 ## Later ideas
 
-- **X beam.** Considering a 20x20x1.25 mm hollow aluminium tube, 430 mm long, instead of 2020 T-slot, to cut moving mass.
+- **X beam.** A milled slotted aluminium channel is in hand and will be tested as its own run after the frame tests ([`x-beam.md`](x-beam.md)). A 20x20x1.25 mm hollow aluminium tube, 430 mm long, is a second option to cut moving mass.
 - **Damping fill.** Silicone and lead shot in the extrusion channels for mass and damping, only after final assembly and input shaper testing. This is the last step in the test plan.
 
 ## Note from the Joker build

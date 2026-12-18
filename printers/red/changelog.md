@@ -18,3 +18,4 @@ One entry per change, newest at the bottom. Log the change here before the next 
 - Rails on the new frame are aligned with a dial indicator. Recheck after everything is fully tightened, clamping can shift a rail by a few hundredths.
 - Frame squareness is within about 0.2 mm. Recheck after final bolt tightening.
 - Motors ran hot with klipper_tmc_autotune, so TMC settings are being set by hand instead.
+- 2026-12-18: milled slotted-channel X beam in hand, not fitted. Provisional mass reading 45 g on a 1 g scale, to be weighed again lying flat. See [`x-beam.md`](x-beam.md).

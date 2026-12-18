@@ -10,6 +10,21 @@ Last updated: 2026-12-18. Items marked **TBC** are not confirmed yet.
 
 Old Voron 2.4 350 being rebuilt into a custom, much stiffer 4040 frame, running the LDO Monolith CNC AWD gantry with 9 mm belts and LDO Kraken V3 motors.
 
+## Documents for this printer
+
+| Document | What it is |
+|---|---|
+| [`bom.md`](bom.md) | Bill of materials by system, with what is decided and what is not |
+| [`frame.md`](frame.md) | The custom frame: design, drawings, open items |
+| [`build/cut-list.pdf`](build/cut-list.pdf), [`build/assembly-manual.pdf`](build/assembly-manual.pdf) | Workshop sheets for the frame |
+| [`components/monolith-awd-gantry.md`](components/monolith-awd-gantry.md) | The LDO Monolith AWD gantry: specs, official documents, what to check |
+| [`components/kraken-v3-motors.md`](components/kraken-v3-motors.md) | The four motors: datasheet, how to identify them, planning estimates |
+| [`x-beam.md`](x-beam.md) | The milled X beam and the test planned for it |
+| [`runs/README.md`](runs/README.md) | Test plan and run index |
+| [`changelog.md`](changelog.md) | Every change to the machine |
+
+The whole build in order, with its status: [`docs/build-guide.md`](../../docs/build-guide.md).
+
 ## Targets
 
 From the earlier planning of the 100k acceleration build. These are goals to prove by test, not measured results.
@@ -47,19 +62,19 @@ Open: bolt stagger at the uprights, the Moduism PG20 profile drawing before cutt
 
 | Item | Spec |
 |---|---|
-| Gantry | LDO Monolith CNC, all-wheel drive (AWD), four XY motors all mounted pointing up |
+| Gantry | LDO Monolith CNC, all-wheel drive (AWD), four XY motors all mounted pointing up. See [`components/monolith-awd-gantry.md`](components/monolith-awd-gantry.md) |
 | Belts | 9 mm Gates RF. Monolith publishes no fixed Hz figure for 9 mm. They point to the Luke's Lab belt tension calculator. Start near 110 Hz (the standard Voron figure for 6 mm belts, a starting point only) and tune from tests |
 | Pulleys | 20T (TBC) |
 | X rail preload | Z1 preferred. Monolith suggests the highest preload on X. Z0 is the fallback if drag is a problem |
 | Y rail preload | Z0, since belt tension preloads them |
-| X beam | Considering 20x20 hollow aluminium tube, 1.25 to 1.5 mm wall (about 0.3 kg/m vs about 0.5 kg/m for 2020 T-slot) to cut moving mass. Check straightness and rail mounting flatness first |
+| X beam | A milled slotted aluminium channel is in hand and will be tested as its own run after the frame tests, see [`x-beam.md`](x-beam.md). The hollow 20x20 tube (1.25 to 1.5 mm wall, about 0.3 kg/m vs about 0.5 kg/m for 2020 T-slot) is a second option. Check straightness and rail mounting flatness first |
 | Feet | Hard adjustable feet on a heavy solid base such as a concrete paver. No soft rubber |
 
 ## Motors and drivers
 
 | Item | Spec |
 |---|---|
-| Motors | 4x LDO Kraken V3, 42STH48-2504AH (S55) |
+| Motors | 4x LDO Kraken V3, 42STH48-2504AH (S55). See [`components/kraken-v3-motors.md`](components/kraken-v3-motors.md) |
 | Motor data | 2.5 A per phase rated (about 1.77 A RMS), 1.2 ohm, 1.5 mH, 5.5 kg-cm holding torque, 80 degree C max temperature rise |
 | Drivers | TMC5160, four in total. The Leviathan v1.3 main board has 2 (rated 24 to 48 V), the Leviathan extension board adds 2 more (24 to 55 V, 3 A each). One driver per AWD motor, all four can run at 48 V |
 | Supply | 48 V for the XY motors, 24 V for everything else |

@@ -2,25 +2,61 @@
 
 How much does a stiffer frame change the resonance and input shaper of a Voron 2.4 350?
 
-The parts of a standard Voron 2.4 350 are rebuilt into a custom frame made from 4040 PG20 extrusion, with a 2040 floor ring and rigid aluminium panels, and run on an LDO Monolith CNC gantry. The machine is measured with an accelerometer at each stage, the same way every time, so each change can be traced to the resonance it moved.
+The parts of a standard Voron 2.4 350 are rebuilt into a custom frame made from 4040 PG20 extrusion, with a 2040 floor ring and rigid aluminium panels, and run on an LDO Monolith CNC gantry in all-wheel drive. The machine is measured with an accelerometer at each stage, the same way every time, so each change can be traced to the resonance it moved.
 
-This repo holds the measured results, the frame drawings, and the reports to show full results.
+This repo holds the measured results, the frame drawings, and the reports to show full results. It is also a build guide: everything needed to build the same machine, with its status written down honestly.
 
-## Reports
+![Frame front view with dimensions](printers/red/drawings/frame-elevation.png)
+
+## Results
 
 Three configurations, measured the same way. Comparing neighbours separates what the drive change does from what the frame does.
 
-| Report | Configuration | Shows |
-|---|---|---|
-| [1](reports/01-stock-frame-2wd/report.md) | Stock frame, two-wheel drive | The starting point |
-| [2](reports/02-stock-frame-awd/report.md) | Stock frame, all-wheel drive | What the drive change does (compare 1 and 2) |
-| [3](reports/03-custom-frame-awd/report.md) | Custom 4040 frame, all-wheel drive | What the frame does (compare 2 and 3) |
+| Report | Configuration | Shows | Status |
+|---|---|---|---|
+| [1](reports/01-stock-frame-2wd/report.md) | Stock frame, two-wheel drive | The starting point | Measured, data to be added |
+| [2](reports/02-stock-frame-awd/report.md) | Stock frame, all-wheel drive | What the drive change does (compare 1 and 2) | To do |
+| [3](reports/03-custom-frame-awd/report.md) | Custom 4040 frame, all-wheel drive | What the frame does (compare 2 and 3) | Waiting for the rebuild |
 
-Status and how the reports are built: [`reports/README.md`](reports/README.md).
+How reports are built: [`reports/README.md`](reports/README.md). No result is quoted here until its raw data is in the repo.
 
-## The frame
+## The machine: Red
 
-Drawings, cut list, panel hole pattern and open items: [`printers/red/frame.md`](printers/red/frame.md). Workshop PDFs: [cut list](printers/red/build/cut-list.pdf) and [assembly manual](printers/red/build/assembly-manual.pdf).
+A Voron 2.4 350 named "Monolith 2.4".
+
+| | |
+|---|---|
+| Frame | 4040 PG20 uprights and top and bottom frames, 2040 floor ring, 550 x 550 mm outside, 655 mm high, rigid 3 mm aluminium panels. About 10.0 kg of extrusion against about 4.2 kg for the stock frame |
+| Gantry | LDO Monolith CNC, all-wheel drive, 9 mm Gates belts |
+| Motors | Four LDO Kraken V3, on 48 V, TMC settings set by hand |
+| Target | 100,000 mm/s² acceleration and 750 mm/s, to be proved by test, not claimed |
+| Parts, specs, open items | [`printers/red/README.md`](printers/red/README.md) |
+
+## Build it yourself
+
+Start at [`docs/build-guide.md`](docs/build-guide.md): the build in twelve stages, each linked to the page that holds the detail, with its status.
+
+| What | Where |
+|---|---|
+| Frame design, drawings, open items | [`printers/red/frame.md`](printers/red/frame.md) |
+| Workshop sheets (A4 PDF) | [cut list and machining sheet](printers/red/build/cut-list.pdf), [assembly manual](printers/red/build/assembly-manual.pdf) |
+| Gantry and motors | [Monolith AWD gantry](printers/red/components/monolith-awd-gantry.md), [Kraken V3 motors](printers/red/components/kraken-v3-motors.md) |
+| Every part, with its status | [`printers/red/bom.md`](printers/red/bom.md) |
+| Lightweight X beam | [`printers/red/x-beam.md`](printers/red/x-beam.md) |
+| Terms explained | [`docs/glossary.md`](docs/glossary.md) |
+
+Items marked **TBC** are not confirmed. The frame sheets say plainly what must be settled before drilling and tapping.
+
+## How it is measured
+
+- One change per run, then the same test again. The test and mounting are fixed in [`docs/test-procedure.md`](docs/test-procedure.md).
+- At least 3 repeats of each condition, the sensor refitted for one of them. A difference counts as real only if it is bigger than the repeat spread and bigger than one frequency step.
+- Raw data is never edited, and is stored with checksums: [`docs/data-standard.md`](docs/data-standard.md).
+- The same tables and graphs come out of the same data every time: [`tools/`](tools/README.md). The tool is tested against synthetic signals with known answers (`python3 tools/selftest.py`).
+
+## Sponsors
+
+Thank you to **LDO Motors**, **Phaetus** and **Mellow** for supporting this project. [`SPONSORS.md`](SPONSORS.md) says where each fits and what the project gives back.
 
 ## Layout
 
@@ -29,36 +65,44 @@ reports/                  the three customer reports, one folder each
 printers/
   red/                    Voron 2.4 350 "Monolith 2.4", the project printer
     README.md             spec, targets, open items
-    frame.md              custom 4040 PG20 frame: drawings, cut list, panels
+    bom.md                bill of materials
+    frame.md              custom 4040 PG20 frame: design, drawings, cut list, panels
+    components/           Monolith AWD gantry and Kraken V3 motors
+    x-beam.md             the milled X beam and its test
+    photos/               photos, prepared for a public repo
     drawings/             frame and panel drawings, and the script that makes them
     build/                cut list and assembly manual (Markdown and PDF), and the script that makes the PDFs
     changelog.md          every mechanical or config change
     runs/
       README.md           test plan and run index
       YYYY-MM-DD_NN_label/
-        notes.md          filled-in run notes
-        data/             raw CSV from Klipper
+        notes.md          front matter and filled-in run notes
+        data/             raw CSV from Klipper, with SHA256SUMS
         graphs/           PNG graphs
+        analysis/         peak tables and comparison graphs
   joker/                  earlier build, reference results only, same layout
   first-build/            earlier build, reference results only, same layout
 docs/
-  test-procedure.md       how to measure, where to mount the ADXL, file naming
+  build-guide.md          the build in order, with status
+  test-procedure.md       how to measure
+  data-standard.md        how data is stored, repeats, what counts as a difference
+  glossary.md             terms in plain words
+tools/
+  analyse_resonance.py    peak tables and overlay graphs from Klipper CSV files
+  selftest.py             tests the tool against synthetic signals
 templates/
   run-notes.md            copy into each run folder as notes.md
   report.md               report template
+SPONSORS.md               thanks, and what the project gives back
 ```
 
 ## Workflow
 
 1. Change one thing, log it in the printer's `changelog.md`.
-2. Run the same test, same accelerometer mounting, same printer state.
+2. Run the same test, same accelerometer mounting, same printer state, at least 3 repeats.
 3. Save the data and graphs in a new run folder and fill in `notes.md`.
 4. Add a row to the printer's `runs/README.md` index.
 5. Update the matching report in `reports/`.
-
-## Adding a printer
-
-Copy `printers/red/` to `printers/<name>/`, then clear the changelog and run index and rewrite the spec.
 
 ## Printers
 
@@ -67,3 +111,5 @@ Copy `printers/red/` to `printers/<name>/`, then clear the changelog and run ind
 | Red | Voron 2.4 350 "Monolith 2.4", custom 4040 PG20 frame, Monolith CNC AWD gantry, 9 mm belts, LDO Kraken V3 motors | [`printers/red`](printers/red) |
 | Joker | Voron 2.4 350, TSCG CNC flying gantry, 6 mm belts, LDO Speedy Power HT motors on AB. Earlier build, reference results | [`printers/joker`](printers/joker) |
 | First build | Voron 2.4 350, aTinyShellScript 2WD CNC gantry plates, Gates GQL belts. Earlier build, reference results | [`printers/first-build`](printers/first-build) |
+
+To add a printer, copy `printers/red/` to `printers/<name>/`, then clear the changelog and run index and rewrite the spec.
