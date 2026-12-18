@@ -2,7 +2,7 @@
 """Draws the Red frame and panel plans from the dimensions in ../frame.md.
 
 Run from anywhere:  python3 make_drawings.py
-Needs matplotlib. Writes four PNG files next to this script.
+Needs matplotlib. Writes five PNG files next to this script.
 
 If a dimension in frame.md changes, change it in the DIMENSIONS block
 below and run the script again, so the drawings always match the text.
@@ -347,9 +347,82 @@ def panel_placement():
     plt.close(fig)
 
 
+# ------------------------------------------------------------ upright machining
+def upright_machining():
+    """One upright with the nominal blind-joint bolt heights, before stagger."""
+    zones = (
+        ("Top frame joint", Z_TOP, (625, 645),
+         "2 bolts per face\nat z = 625 and 645"),
+        ("Floor ring joint", Z_FLOOR, (115,),
+         "2 bolts per face, both at z = 115,\nside by side, 10 and 30 across the face"),
+        ("Bottom frame joint", Z_BOT, (10, 30),
+         "2 bolts per face\nat z = 10 and 30"),
+    )
+    n_per_face = sum(2 for _ in zones)
+    assert n_per_face * 2 == 12          # 12 holes per upright, 6 on each outer face
+
+    fig, ax = plt.subplots(figsize=(9, 10))
+    fig.subplots_adjust(left=0.02, right=0.98, top=0.92, bottom=0.05)
+    ax.set_aspect("equal")
+    ax.axis("off")
+
+    ax.add_patch(Rectangle((0, 0), U, H, fc=C_UP, ec=INK, lw=1))
+    for name, (z0, z1), heights, text in zones:
+        ax.add_patch(Rectangle((0, z0), U, z1 - z0, fc="#f4c9c4", ec="none", hatch="////", alpha=0.7, zorder=2))
+        zmid = (z0 + z1) / 2
+        if len(heights) == 1:
+            for x in (10, 30):
+                ax.plot([x], [heights[0]], marker="o", ms=5, mfc="white", mec="#c8372d", mew=1.2, zorder=6)
+        else:
+            for z in heights:
+                ax.plot([2, U - 2], [z, z], color="#c8372d", lw=1.4, zorder=6)
+        # label and leader on the right
+        ax.plot([U + 4, U + 28], [zmid, zmid], color=DIM, lw=0.6)
+        ax.text(U + 34, zmid, "%s (z %d to %d)\n%s" % (name, z0, z1, text),
+                va="center", fontsize=8.5, color=INK, linespacing=1.4)
+
+    # height chain on the left
+    zs = [Z_BOT[0], Z_BOT[1], Z_FLOOR[0], Z_FLOOR[1], Z_TOP[0], Z_TOP[1]]
+    ax.plot([-20, -20], [zs[0], zs[-1]], color=DIM, lw=0.8)
+    for z in zs:
+        ax.plot([-27, -13], [z, z], color=DIM, lw=0.8)
+    for a, b in zip(zs, zs[1:]):
+        ax.text(-32, (a + b) / 2, str(b - a), ha="right", va="center", fontsize=8, color=INK)
+    vdim(ax, -75, 0, H, str(H) + " long")
+    hdim(ax, 0, U, -30, str(U), above=False)
+
+    ax.text(U + 34, 330,
+            "12 holes per upright, 6 on each outer face\n"
+            "(48 for the frame).\n\n"
+            "Same nominal heights on both outer faces,\n"
+            "before stagger. Drill straight through the\n"
+            "upright from the outer face, square to it.\n\n"
+            "Lines show bolt height only. The position\n"
+            "across the face for the top and bottom\n"
+            "bolts, the hole size and the thread come\n"
+            "from the Moduism profile drawing (TBC).\n\n"
+            "Stagger is not decided. Bolts from the two\n"
+            "outer faces would cross at the same height,\n"
+            "so offset the X-face and Y-face bolts by at\n"
+            "least 10 mm in height. Settle it in CAD\n"
+            "before drilling.",
+            va="center", fontsize=8.5, color=INK, linespacing=1.4)
+
+    ax.legend(handles=[Patch(fc="#f4c9c4", ec="none", hatch="////", label="Joint zone, where a member butts the upright"),
+                       Line2D([], [], color="#c8372d", lw=1.4, label="Bolt height"),
+                       Line2D([], [], marker="o", ls="", mfc="white", mec="#c8372d", label="Bolt position (floor ring)")],
+              loc="lower right", bbox_to_anchor=(1.0, 0.0), frameon=False, fontsize=8)
+    ax.set_xlim(-110, 470)
+    ax.set_ylim(-55, H + 30)
+    frame(fig, "Upright machining: blind-joint bolt heights")
+    fig.savefig(os.path.join(OUT, "upright-machining.png"), dpi=170)
+    plt.close(fig)
+
+
 if __name__ == "__main__":
     elevation()
     plan()
     panel_template()
     panel_placement()
-    print("Wrote 4 drawings to", OUT)
+    upright_machining()
+    print("Wrote 5 drawings to", OUT)

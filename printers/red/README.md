@@ -24,7 +24,7 @@ That plan also listed 20T pulleys, 9 mm Gates belts, and 3 mm panels with a 1 mm
 
 ## Frame (custom 4040 PG20, extrusion from Moduism, local)
 
-Full cut list, height chain, panel sizes, drawings and open items are in [`frame.md`](frame.md).
+Full cut list, height chain, panel sizes, drawings and open items are in [`frame.md`](frame.md). Workshop PDFs: [cut list and machining sheet](build/cut-list.pdf) and [assembly manual](build/assembly-manual.pdf).
 
 | Item | Spec |
 |---|---|

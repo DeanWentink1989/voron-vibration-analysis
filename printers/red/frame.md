@@ -6,9 +6,18 @@ A rigid, heavier replacement for the stock 2020 frame of a Voron 2.4 350, built 
 
 Heavy resonance shows up in the frame with the AWD kit fitted. The CNC gantry parts, 9 mm belts and high precision rails are already in hand, so the frame is the remaining upgrade. The aim is to raise the resonance frequencies and so the input shaper speeds. The before and after accelerometer tests that judge this are in [`runs/README.md`](runs/README.md), and the results go into the [reports](../../reports/README.md).
 
+## Build documents
+
+Print these for the workshop. Both are A4 PDFs, made from the Markdown beside them.
+
+- [Cut list and machining sheet](build/cut-list.pdf) (3 pages): every piece is cut 3 mm long and faced flat to size, then the blind-joint holes are drilled and tapped. Marks A to E, order lengths, hole tables, and what must be closed before drilling. Source: [`build/cut-list.md`](build/cut-list.md).
+- [Assembly manual](build/assembly-manual.pdf) (6 pages): parts, tools, T-nut fitting, frame, floor ring, base sheet, panels, earthing, and the checks to record. Source: [`build/assembly-manual.md`](build/assembly-manual.md).
+
+Drilling and tapping wait on the Moduism profile drawing and the bolt stagger decision (open items below). To rebuild the PDFs after an edit, run `bash printers/red/build/make_pdfs.sh` (needs pandoc and Chrome or Chromium).
+
 ## Drawings
 
-Schematic, nominal until the open items below are closed. The four images below are made by [`drawings/make_drawings.py`](drawings/make_drawings.py) from the dimensions on this page.
+Schematic, nominal until the open items below are closed. The images below, and [`upright-machining.png`](drawings/upright-machining.png) used in the cut list, are made by [`drawings/make_drawings.py`](drawings/make_drawings.py) from the dimensions on this page.
 
 Print-ready sheets, 4 pages each: [frame assembly drawings](drawings/frame-assembly-drawings.pdf) (front view, side view, top view with floor section, cut list and notes) and [rigid panel drawings](drawings/rigid-panel-drawings.pdf) (panel template, placement, corner detail, hole schedule).
 

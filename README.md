@@ -20,7 +20,7 @@ Status and how the reports are built: [`reports/README.md`](reports/README.md).
 
 ## The frame
 
-Drawings, cut list, panel hole pattern and open items: [`printers/red/frame.md`](printers/red/frame.md).
+Drawings, cut list, panel hole pattern and open items: [`printers/red/frame.md`](printers/red/frame.md). Workshop PDFs: [cut list](printers/red/build/cut-list.pdf) and [assembly manual](printers/red/build/assembly-manual.pdf).
 
 ## Layout
 
@@ -31,6 +31,7 @@ printers/
     README.md             spec, targets, open items
     frame.md              custom 4040 PG20 frame: drawings, cut list, panels
     drawings/             frame and panel drawings, and the script that makes them
+    build/                cut list and assembly manual (Markdown and PDF), and the script that makes the PDFs
     changelog.md          every mechanical or config change
     runs/
       README.md           test plan and run index
