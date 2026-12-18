@@ -24,16 +24,16 @@ That plan also listed 20T pulleys, 9 mm Gates belts, and 3 mm panels with a 1 mm
 
 ## Frame (custom 4040 PG20, extrusion from Moduism, local)
 
-Full cut list, height chain, panel sizes and open decisions are in [`frame.md`](frame.md).
+Full cut list, height chain, panel sizes, drawings and open items are in [`frame.md`](frame.md).
 
 | Item | Spec |
 |---|---|
 | Uprights | 4040 PG20, 655 mm long |
-| Top and bottom frames | 4040 PG20 horizontals, **470 mm (leaning, 550 outside)** or 490 mm (570 outside). 470 preferred so the standard Voron rail lengths fit |
-| Floor ring | 2040 PG20 laid flat, matches the horizontals (470 mm if 470 is chosen) |
-| Height | 655 mm; floor ring underside at 105 mm, 490 mm clear to the top frame |
-| Joints | Blind joints plus corner brackets on the **outside faces only**, so nothing hinders the gantry |
-| Panels | 3 mm rigid panels, bolted on with M5 button head screws into roll-in T-nuts. Sides and back, front is a door. 3 mm aluminium sheet under the bottom frame |
+| Top and bottom frames | 4040 PG20 horizontals, 470 mm, 550 x 550 outside. Same length as the stock 2.4 horizontals, so the standard Voron rail lengths fit |
+| Floor ring | 2040 PG20 laid flat, 470 mm |
+| Height | 655 mm; floor ring underside at 105 mm, 490 mm clear to the top frame. Z travel stays on the 400 mm Z rails |
+| Joints | Blind joints plus 12 aluminium corner brackets on the **inside corners**, so the panels sit flat on the outside faces |
+| Panels | 3 mm rigid aluminium panels, bolted on with M5 button head screws into roll-in T-nuts. Sides and back, front is a door. 3 mm aluminium sheet under the bottom frame |
 | Squareness | Within about 0.2 mm (measured). Recheck after final tightening |
 | Rails | Standard Voron linear rails (MGN12H), aligned to the frame with a dial indicator |
 | Cut allowance | Each member cut +3 mm for machining |
@@ -41,7 +41,7 @@ Full cut list, height chain, panel sizes and open decisions are in [`frame.md`](
 
 Moduism PG20 section data (supplied): 2020 Ix 0.8 cm4, 0.5 kg/m. 2040 Ix 1.4 / Iy 5.1 cm4, 0.9 kg/m. 4040 8-slot Ix 8.9 cm4, 1.3 kg/m.
 
-Open: the 470 vs 490 decision, bolt stagger at the uprights, and the Moduism PG20 profile drawing before cutting.
+Open: bolt stagger at the uprights, the Moduism PG20 profile drawing before cutting, and the rail spacing check against the Monolith CAD.
 
 ## Motion
 
