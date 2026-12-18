@@ -8,8 +8,9 @@ Each printer gets a folder. Each test run gets a dated folder inside it, with th
 
 ```
 printers/
-  red/                  Voron 2.4 350 "Monolith 2.4", the first printer
-    README.md           spec, open decisions
+  red/                  Voron 2.4 350 "Monolith 2.4", the main printer
+    README.md           spec, targets, open decisions
+    frame.md            custom 4040 PG20 frame: cut list, panels, open decisions
     changelog.md        every mechanical or config change
     runs/
       README.md         test plan and run index
@@ -17,6 +18,8 @@ printers/
         notes.md        filled-in run notes
         data/           raw CSV from Klipper
         graphs/         PNG graphs
+  joker/                second Voron build, earlier results, same layout
+  first-build/          first Voron build, earlier results, same layout
 docs/
   test-procedure.md     how to measure, where to mount the ADXL, file naming
 templates/
@@ -41,3 +44,5 @@ Copy `printers/red/` to `printers/<name>/`, then clear the changelog and run ind
 | Name | Machine | Folder |
 |---|---|---|
 | Red | Voron 2.4 350 "Monolith 2.4", custom 4040 PG20 frame, Monolith CNC AWD gantry, 9 mm belts, LDO Kraken V3 motors | [`printers/red`](printers/red) |
+| Joker | Voron 2.4 350, TSCG CNC flying gantry, 6 mm belts, LDO Speedy Power HT motors on AB | [`printers/joker`](printers/joker) |
+| First build | Voron 2.4 350, aTinyShellScript 2WD CNC gantry plates, Gates GQL belts | [`printers/first-build`](printers/first-build) |

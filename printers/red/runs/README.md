@@ -26,6 +26,10 @@ Run the same test after each step, same mounting method every time.
 9. `x-beam-tube`: swap to the hollow tube X beam if it goes ahead.
 10. `damping-fill`: silicone and lead shot in the extrusion channels, last.
 
+## Earlier results from Dean's other Voron builds
+
+Shaper results from [`first-build`](../../first-build/README.md) and [`joker`](../../joker/README.md) are in their own folders for reference. If the old machine being rebuilt into Red is one of them, its numbers are a rough pre-rebuild baseline, but run `baseline-old-frame` anyway so the data is measured the same way as every later run.
+
 ## Run index
 
 | Run folder | Change from previous run | Result in one line |
