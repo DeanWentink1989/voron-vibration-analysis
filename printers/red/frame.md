@@ -124,6 +124,8 @@ Method: the safest way is to cut the panels to size, clamp each one to the assem
 
 4040 is about 11 times stiffer in bending than 2020 for about 2.6 times the mass. The sheet does not give wall thickness, alloy or bore layout.
 
+Source: the PG20 section table of Modular Assembly Technology SA (Moduism), supplied by the project owner. The figures are quoted to identify the profiles and to compare them. The catalogue and its drawings belong to the supplier and are not copied here. Check the figures against the current catalogue before relying on them.
+
 ## Assembly order
 
 1. Cut, deburr and tap all members. Dry-fit one corner.

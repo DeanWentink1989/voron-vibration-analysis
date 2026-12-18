@@ -37,6 +37,10 @@ Add the shaper graphs and raw data from the run folders here.
 # paste the settings
 ```
 
+## Disclosure
+
+The LDO Monolith CNC gantry in this report is made by LDO Motors, which supports this project. See [`SPONSORS.md`](../../SPONSORS.md). The result is published with its raw data whatever it shows.
+
 ## Method and data
 
 Measured as set out in [`docs/test-procedure.md`](../../docs/test-procedure.md): at least 3 repeats per condition, the accelerometer refitted for one of them, mean and range reported. A difference is called real only under the rule in [`docs/data-standard.md`](../../docs/data-standard.md#repeats-and-what-counts-as-a-difference). Raw files and checksums are in the run folders. Peak tables and overlays come from [`tools/analyse_resonance.py`](../../tools/README.md).

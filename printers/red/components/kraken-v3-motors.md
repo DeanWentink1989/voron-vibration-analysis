@@ -2,6 +2,8 @@
 
 Four stepper motors, one on each belt drive of the AWD gantry. Last updated: 2026-12-18. Items marked **TBC** are not confirmed yet.
 
+> **Disclosure:** LDO Motors supports this project, and this page describes motors built on LDO products. See [`SPONSORS.md`](../../../SPONSORS.md).
+
 ## What is fitted
 
 | Item | Value | Source |
@@ -47,7 +49,7 @@ Listed so that people can tell which motor they have. These come from the retail
 | Kraken V2, LDO-42STH60-3004AH S37 / S55 | 60 mm | 3.0 A | 8.0 kg·cm | S37: 5 mm, 37 mm. S55: 8 mm, 55 mm | ATC Semitec 104GT-2 |
 | Kraken V3 on Red, based on LDO-42STH48-2504AH S55 | 48 mm | 2.5 A | 5.5 kg·cm | S55, **TBC** | **TBC** |
 
-Sources: [Devil Design Kraken repository](https://github.com/D3vil-Design/Kraken-Stepper) (V1 and V2, operating range 24 V to 60 V, up to 3 A) and [a retailer's V2 listing](https://west3d.com/products/kraken-motors-from-devil-design-ldo-42sth60-3004ah-s37-and-s55-extreme-stepper-motor).
+Sources: [Devil Design Kraken repository](https://github.com/D3vil-Design/Kraken-Stepper) (V1 and V2, operating range 24 V to 60 V, up to 3 A; the repository shows no licence, so its datasheet and torque curve are linked, not copied) and [a retailer's V2 listing](https://west3d.com/products/kraken-motors-from-devil-design-ldo-42sth60-3004ah-s37-and-s55-extreme-stepper-motor).
 
 ## Before you configure it
 

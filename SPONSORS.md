@@ -10,6 +10,15 @@ This project is supported by three companies. Thank you to **LDO Motors**, **Pha
 
 The gantry and motors also come with LDO's published CAD, manuals and datasheets, which this repo links to instead of copying. The 2.4 itself is the [Voron Design](https://vorondesign.com/) printer.
 
+## Disclosure
+
+LDO Motors, Phaetus and Mellow support this project, and the owner has a relationship with each of them. Any page that describes one of their products says so near the product. The same applies to every report: a sponsor's part used in a test is named in the report's disclosure section.
+
+- Measurements are published with their raw data whatever they show.
+- A sponsor's part is tested by the same method as any other part.
+- Nothing here is a paid review, a product recommendation or a certification. It is a measurement of one machine.
+- No sponsor logo is used. This project is independent and is not endorsed by its sponsors: see [`NOTICE.md`](NOTICE.md).
+
 ## What this project gives back
 
 - **Measurements that can be checked.** Every number in a report traces to raw files with checksums, taken by a fixed method: [test procedure](docs/test-procedure.md) and [data standard](docs/data-standard.md).

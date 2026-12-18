@@ -30,6 +30,10 @@ Add the shaper graphs and raw data from the run folder here.
 # paste the settings
 ```
 
+## Disclosure
+
+The parts of this configuration made by a sponsor will be listed here when the data is added. See [`SPONSORS.md`](../../SPONSORS.md). The result is published with its raw data whatever it shows.
+
 ## Method and data
 
 This report follows [`docs/test-procedure.md`](../../docs/test-procedure.md) and [`docs/data-standard.md`](../../docs/data-standard.md): at least 3 repeats per condition, the accelerometer refitted for one of them, mean and range reported, and a difference called real only under the rule in the data standard.

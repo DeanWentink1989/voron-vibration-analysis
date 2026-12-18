@@ -58,6 +58,12 @@ Items marked **TBC** are not confirmed. The frame sheets say plainly what must b
 
 Thank you to **LDO Motors**, **Phaetus** and **Mellow** for supporting this project. [`SPONSORS.md`](SPONSORS.md) says where each fits and what the project gives back.
 
+Disclosure: these companies support the project, and pages that describe their products say so. Results are published with their raw data whatever they show.
+
+## Notices and licences
+
+This is an independent project, not endorsed by Voron Design or any company named in it. [`NOTICE.md`](NOTICE.md) lists the licences of everything built on, how sponsors are disclosed, the safety notes and the privacy rules. The licence for this project's own work is not set yet; until it is, all rights are reserved. Contributing: [`CONTRIBUTING.md`](CONTRIBUTING.md). Reporting a leak or a dangerous error: [`SECURITY.md`](SECURITY.md).
+
 ## Layout
 
 ```
@@ -87,13 +93,17 @@ docs/
   test-procedure.md       how to measure
   data-standard.md        how data is stored, repeats, what counts as a difference
   glossary.md             terms in plain words
+  maintenance.md          weekly and monthly checks to keep the project accurate and legal to publish
 tools/
   analyse_resonance.py    peak tables and overlay graphs from Klipper CSV files
   selftest.py             tests the tool against synthetic signals
 templates/
   run-notes.md            copy into each run folder as notes.md
   report.md               report template
-SPONSORS.md               thanks, and what the project gives back
+SPONSORS.md               thanks, disclosure, and what the project gives back
+NOTICE.md                 credits, licences of what is built on, safety, privacy
+CONTRIBUTING.md           rules for sharing data, photos and corrections
+SECURITY.md               how to report a leak or a dangerous error privately
 ```
 
 ## Workflow

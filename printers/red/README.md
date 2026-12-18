@@ -54,7 +54,7 @@ Full cut list, height chain, panel sizes, drawings and open items are in [`frame
 | Cut allowance | Each member cut +3 mm for machining |
 | Possible later | Silicone and lead shot in the extrusion channels, only after final assembly and shaper testing |
 
-Moduism PG20 section data (supplied): 2020 Ix 0.8 cm4, 0.5 kg/m. 2040 Ix 1.4 / Iy 5.1 cm4, 0.9 kg/m. 4040 8-slot Ix 8.9 cm4, 1.3 kg/m.
+Moduism PG20 section data (supplied, from the supplier's catalogue, quoted to identify the profiles): 2020 Ix 0.8 cm4, 0.5 kg/m. 2040 Ix 1.4 / Iy 5.1 cm4, 0.9 kg/m. 4040 8-slot Ix 8.9 cm4, 1.3 kg/m.
 
 Open: bolt stagger at the uprights, the Moduism PG20 profile drawing before cutting, and the rail spacing check against the Monolith CAD.
 

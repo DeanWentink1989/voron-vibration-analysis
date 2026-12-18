@@ -10,6 +10,10 @@ One short paragraph: what was changed, what moved, by how much, and what to do n
 
 What is in the machine for this report: frame, gantry and drive, belts and pulleys, motors and drivers, supply voltage, toolhead and its mass if known, panels on or off. Link to the printer page.
 
+## Disclosure
+
+Name every part in this report that was supplied or supported by its maker or a sponsor (see [`SPONSORS.md`](../SPONSORS.md)), and any other connection you have to a maker of a part tested. If there is none, say so. State that the result is published whatever it shows.
+
 ## Method
 
 How it was measured, in a few lines. Link to [`docs/test-procedure.md`](../docs/test-procedure.md) and [`docs/data-standard.md`](../docs/data-standard.md), and say anything that differs from them.

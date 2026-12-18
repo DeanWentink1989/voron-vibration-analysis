@@ -4,6 +4,8 @@ The gantry on Red. It is the part of the machine that moves the toolhead, and th
 
 Last updated: 2026-12-18. Items marked **TBC** are not confirmed yet.
 
+> **Disclosure:** LDO Motors supports this project, and this page describes LDO products. See [`SPONSORS.md`](../../../SPONSORS.md).
+
 ## What it is
 
 The Monolith is a milled aluminium gantry kit made by LDO Motors for the Voron 2.4 and the Voron Trident. LDO publishes the CAD, bill of materials and assembly manuals openly, and this page summarises them with links. It does not copy them. Always build from LDO's current documents for your batch.
@@ -34,7 +36,7 @@ Belts, steppers, toolhead, probe, electronics, frame and panel upgrades, and fir
 - [Monolith Builder](https://build.monolith3d.xyz/): the interactive assembly guide that is replacing the PDFs
 - [Toolheads for Monolith](https://github.com/Monolith3D/Toolheads_for_Monolith): which toolheads fit
 
-The kit's files belong to LDO. This repo links to them so that you always get the current version.
+The kit's files belong to LDO. This repo links to them so that you always get the current version. LDO's repository is licensed CC BY-NC-SA 4.0 (credit, non-commercial, share-alike), so nothing is copied from it here: the facts above are restated in our own words and the few short quotes are credited. See [`NOTICE.md`](../../../NOTICE.md).
 
 ## On Red
 

@@ -4,6 +4,8 @@ Everything that goes into the machine, by system. Specs and settings are in the 
 
 Last updated: 2026-12-18. Status: **Specified** means decided. **TBC** means not confirmed. **In hand** is something already owned.
 
+> **Disclosure:** LDO Motors, Phaetus and Mellow support this project. Where a part below is made by one of them, the maker column says so. See [`SPONSORS.md`](../../SPONSORS.md).
+
 ## Frame
 
 Cut lengths and machining: [`build/cut-list.pdf`](build/cut-list.pdf). Drawings and open items: [`frame.md`](frame.md).
