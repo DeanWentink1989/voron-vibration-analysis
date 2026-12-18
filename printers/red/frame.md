@@ -8,7 +8,9 @@ Heavy resonance shows up in the frame with the AWD kit fitted. The CNC gantry pa
 
 ## Drawings
 
-Schematic, nominal until the open items below are closed. Made by [`drawings/make_drawings.py`](drawings/make_drawings.py) from the dimensions on this page.
+Schematic, nominal until the open items below are closed. The four images below are made by [`drawings/make_drawings.py`](drawings/make_drawings.py) from the dimensions on this page.
+
+Print-ready sheets, 4 pages each: [frame assembly drawings](drawings/frame-assembly-drawings.pdf) (front view, side view, top view with floor section, cut list and notes) and [rigid panel drawings](drawings/rigid-panel-drawings.pdf) (panel template, placement, corner detail, hole schedule).
 
 ![Frame elevation](drawings/frame-elevation.png)
 
