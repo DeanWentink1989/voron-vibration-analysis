@@ -86,9 +86,11 @@ Machining: face about 1.5 mm off each end, square all ends before tapping or dri
 
 All three use the same hole pattern, symmetric about x = 275. The side panels end at y = 550 where the back panel starts, which leaves a 3 x 3 mm notch at each back corner. The printer measures 556 wide x 553 deep with the panels on (door excluded).
 
-117 holes in total, dia 5.5 (M5 clearance). Hardware: 117 x M5x10 button head screws and 117 roll-in T-nuts for the 6 mm slot (confirm the screw length against the T-nut).
+117 holes in total, dia 5.5 (M5 clearance). The hole positions do not depend on the panel thickness. Minimum edge distance is 10 mm. Deburr all holes and edges.
 
-Hole coordinates, x and z in mm from the lower left corner of the panel:
+Hardware: 117 x M5x10 button head screws and 117 roll-in T-nuts for the 6 mm slot (confirm the screw length against the T-nut). Fit the T-nuts into the slots before the uprights and members are assembled, or use drop-in T-nuts.
+
+Hole coordinates, x and z in mm from the lower left corner of the panel, viewed from the outside. Because the pattern is symmetric about x = 275, all three panels are identical:
 
 | Group | Holes | x (mm) | z (mm) |
 |---|---|---|---|
@@ -135,7 +137,7 @@ Method: the safest way is to cut the panels to size, clamp each one to the assem
 4. **Inside corner brackets at the top** against the AB drives, the Z drives and the Monolith travel.
 5. **Floor height:** measure on the current printer from the top of an upright to the top of the bed support. This frame puts the top of the floor 530 mm below the top of the uprights (655 - 125). If the current printer reads less than 530 mm, Z clearance is gained. If it reads more, it is lost.
 6. **The 65 mm bay** (top of the bottom frame to the floor underside): confirm the PSU, relay, wiring and bend radii fit.
-7. **Doors:** hinge and door design not done. Cut-outs for the PSU inlet, fans and cable pass-throughs not done.
+7. **Doors:** hinge and door design not done. Cut-outs for the PSU inlet, fans and cable pass-throughs not done. Put them in clear areas away from the hole lines.
 8. **Electrical:** earth all extrusions and metal panels with a dedicated earth lug. Anodised aluminium is not a reliable earth path. Have the mains wiring checked by a qualified person.
 9. **Z rails and belts:** the 400 mm rails are unchanged, but check the belt length against the final Z drive layout.
 
