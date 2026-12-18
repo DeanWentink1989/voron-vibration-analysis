@@ -8,6 +8,30 @@ This repo holds the measured results, the frame drawings, and the reports to sho
 
 ![Frame front view with dimensions](printers/red/drawings/frame-elevation.png)
 
+## Start here
+
+| I want to | Go to |
+|---|---|
+| Build the same machine | [`docs/build-guide.md`](docs/build-guide.md) |
+| See the results and the raw data | [Results](#results) below, and [`reports/`](reports/README.md) |
+| Measure my own printer the same way | [`docs/first-test.md`](docs/first-test.md) |
+| Share data or fix a mistake | [`CONTRIBUTING.md`](CONTRIBUTING.md), or open an issue and pick a form |
+| Support the project or supply parts | [`SPONSORS.md`](SPONSORS.md) |
+| Look up a term | [`docs/glossary.md`](docs/glossary.md) |
+
+## Status
+
+As of 2026-12-19.
+
+| Area | Where it stands | Next |
+|---|---|---|
+| Frame | Designed and drawn. Cut list and assembly manual written | Confirm the extrusion profile drawing and the bolt stagger, then cut and drill |
+| Gantry and motors | Documented | Fit once the frame is built |
+| X beam | Milled beam in hand, not fitted. Mass is provisional | Weigh it flat, three times, then test it |
+| Analysis tool | Written and self-tested | |
+| Measurements | Report 1 measured | Add its raw data, then reports 2 and 3 |
+| Licence for this project's own work | Not set yet | See [`NOTICE.md`](NOTICE.md) |
+
 ## Results
 
 Three configurations, measured the same way. Comparing neighbours separates what the drive change does from what the frame does.
@@ -93,6 +117,8 @@ docs/
   test-procedure.md       how to measure
   data-standard.md        how data is stored, repeats, what counts as a difference
   glossary.md             terms in plain words
+  first-test.md           your first measurement, from wiring to a graph
+  assets/                 images used by the repository itself, such as the social preview card
   maintenance.md          weekly and monthly checks to keep the project accurate and legal to publish
 tools/
   analyse_resonance.py    peak tables and overlay graphs from Klipper CSV files
@@ -104,6 +130,7 @@ SPONSORS.md               thanks, disclosure, and what the project gives back
 NOTICE.md                 credits, licences of what is built on, safety, privacy
 CONTRIBUTING.md           rules for sharing data, photos and corrections
 SECURITY.md               how to report a leak or a dangerous error privately
+.github/                  issue forms (share data, report a mistake, ask a question) and the pull request checklist
 ```
 
 ## Workflow

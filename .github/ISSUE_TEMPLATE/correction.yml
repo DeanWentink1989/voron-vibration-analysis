@@ -1,0 +1,32 @@
+name: Report a mistake
+description: A wrong number, a broken link, an unclear step.
+title: "Fix: "
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Which page or file?
+      placeholder: "printers/red/frame.md"
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong?
+    validations:
+      required: true
+  - type: textarea
+    id: right
+    attributes:
+      label: What should it say, and how do you know?
+      description: A link to the maker's document is best.
+  - type: dropdown
+    id: risk
+    attributes:
+      label: Could following the current text cause injury or damage?
+      description: For example a drilling position, a wiring step or a voltage.
+      options:
+        - "No"
+        - "Yes, or I am not sure"
+    validations:
+      required: true

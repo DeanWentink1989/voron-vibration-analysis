@@ -1,0 +1,78 @@
+name: Share measurement data
+description: Send resonance data from your own printer, measured the way this project does it.
+title: "Data: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you. Read [`first-test.md`](https://github.com/DeanWentink1989/voron-vibration-analysis/blob/main/docs/first-test.md) and [`CONTRIBUTING.md`](https://github.com/DeanWentink1989/voron-vibration-analysis/blob/main/CONTRIBUTING.md) first. **Do not post secrets or personal details.** Remove passwords, keys, webhook URLs, names, addresses and serial numbers from anything you attach.
+  - type: input
+    id: machine
+    attributes:
+      label: Machine
+      description: Printer, frame, gantry, belts, motors, toolhead.
+      placeholder: "Voron 2.4 350, stock frame, 2WD, 6 mm belts"
+    validations:
+      required: true
+  - type: textarea
+    id: change
+    attributes:
+      label: The one thing that changed between the runs
+      description: One change only. Say what it was before and after.
+    validations:
+      required: true
+  - type: dropdown
+    id: mount
+    attributes:
+      label: Sensor mount point
+      options:
+        - Toolhead
+        - Frame corner
+        - X beam centre
+        - Motor housing
+        - More than one (say which in the notes)
+    validations:
+      required: true
+  - type: input
+    id: sensor
+    attributes:
+      label: Accelerometer and sample rate
+      placeholder: "ADXL345 on a toolboard, 3200 Hz"
+    validations:
+      required: true
+  - type: dropdown
+    id: repeats
+    attributes:
+      label: Repeats per condition
+      options:
+        - 3
+        - 4 or 5
+        - More than 5
+        - Fewer than 3 (the data will be marked as preliminary)
+    validations:
+      required: true
+  - type: textarea
+    id: data
+    attributes:
+      label: Where is the raw data?
+      description: Attach a ZIP, or link to it. Raw files only, unedited, with a SHA256SUMS file if you have one.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything else
+      description: Belt tension in Hz, temperatures, anything you could not control.
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: The raw files are unedited.
+          required: true
+        - label: I removed secrets and personal details from everything attached.
+          required: true
+        - label: I have said if I am connected to the maker of a part I tested.
+          required: true
+        - label: I am happy for this to be published under the project's licence once one is set.
+          required: true

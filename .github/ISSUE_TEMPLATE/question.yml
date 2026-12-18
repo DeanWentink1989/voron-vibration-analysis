@@ -1,0 +1,16 @@
+name: Ask a build question
+description: You are building this machine, or part of it, and are stuck.
+title: "Question: "
+body:
+  - type: input
+    id: stage
+    attributes:
+      label: Which stage of the build guide?
+      placeholder: "Stage 3, cut and machine the frame"
+  - type: textarea
+    id: question
+    attributes:
+      label: What are you trying to do, and what happened?
+      description: Photos help. Remove anything that shows people, addresses or serial numbers first.
+    validations:
+      required: true
