@@ -4,7 +4,7 @@ How much does a stiffer frame change the resonance and input shaper of a Voron 2
 
 The parts of a standard Voron 2.4 350 are rebuilt into a custom frame made from 4040 PG20 extrusion, with a 2040 floor ring and rigid aluminium panels, and run on an LDO Monolith CNC gantry. The machine is measured with an accelerometer at each stage, the same way every time, so each change can be traced to the resonance it moved.
 
-This repo holds the measured results, the frame drawings, and the reports that go to customers.
+This repo holds the measured results, the frame drawings, and the reports to show full results.
 
 ## Reports
 
