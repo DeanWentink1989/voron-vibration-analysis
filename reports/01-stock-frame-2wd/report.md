@@ -29,3 +29,9 @@ Add the shaper graphs and raw data from the run folder here.
 [input_shaper]
 # paste the settings
 ```
+
+## Method and data
+
+This report follows [`docs/test-procedure.md`](../../docs/test-procedure.md) and [`docs/data-standard.md`](../../docs/data-standard.md): at least 3 repeats per condition, the accelerometer refitted for one of them, mean and range reported, and a difference called real only under the rule in the data standard.
+
+The stock 2WD measurements were taken before this method was written down. When the files are added, this section will say how many repeats there were and how the sensor was mounted. If they fall short of the method, that will be stated here and the run repeated before the report is marked measured.
