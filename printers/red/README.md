@@ -47,7 +47,7 @@ Open: the 470 vs 490 decision, bolt stagger at the uprights, and the Moduism PG2
 |---|---|
 | Motors | 4x LDO Kraken V3, 42STH48-2504AH (S55) |
 | Motor data | 2.5 A per phase rated (about 1.77 A RMS), 1.2 ohm, 1.5 mH, 5.5 kg-cm holding torque, 80 degree C max temperature rise |
-| Drivers | TMC5160. Leviathan v1.3 main board has 2, the Leviathan extension board adds 2 more (24 to 55 V, 3 A each). TBC: controller, see below |
+| Drivers | TMC5160, four in total. The Leviathan v1.3 main board has 2 (rated 24 to 48 V), the Leviathan extension board adds 2 more (24 to 55 V, 3 A each). One driver per AWD motor, all four can run at 48 V |
 | Supply | 48 V for the XY motors, 24 V for everything else |
 | Tuning | Manual TMC settings, **no klipper_tmc_autotune** (motors ran hot with it) |
 | Starting point | spreadCycle on (stealthChop off), 16 microsteps with interpolation, run current about 1.4 A RMS. Raise only if shaper tests show the torque is needed. Never above the motor's rated current |
@@ -57,7 +57,7 @@ Open: the 470 vs 490 decision, bolt stagger at the uprights, and the Moduism PG2
 
 | Item | Spec |
 |---|---|
-| Controller | **TBC.** Leviathan v1.3 with extension board was the plan in the latest discussion. Earlier notes show a BTT Octopus Pro v1.0 replacing it after a board fault |
+| Controller | LDO Leviathan v1.3 with the Leviathan extension board (confirmed 2026-12-18) |
 | Host | Raspberry Pi 4B (4 GB) |
 | Toolboard | EBB, Gen 1 v1.1 or v1.2 (TBC) on CAN |
 | Accelerometer | ADXL, bolted rigidly for each test, mount point recorded in every run |
