@@ -2,7 +2,7 @@
 
 How Red is wired, part by part. Written so that someone building the same machine can check each connection before power goes on.
 
-Last updated: 2026-12-19. Items marked **TBC** are not confirmed by the owner yet. Nothing here is a pinout copied from a maker. See the rules below.
+Last updated: 2026-12-19. Items marked **TBC** are not confirmed by the owner yet. Nothing here is a pinout copied from a maker. See the rules below. The machine is still on its original 2020 frame, so the physical layout of the electronics will change when it moves to the 4040 frame. The connections will not.
 
 ## Rules for this section
 

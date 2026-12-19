@@ -4,7 +4,7 @@
 |---|---|
 | `x-beam-milled-channel.jpg` | The milled X beam, lying level |
 | `x-beam-on-scale-provisional.jpg` | The same beam standing on a kitchen scale. **The reading is provisional**, see [`../x-beam.md`](../x-beam.md) |
-| `2026-12-19_frame-and-gantry-front.jpg` | Front view of Red with the gantry at mid height, Z belts and motors visible, and no panel fitted on this side |
+| `2026-12-19_frame-and-gantry-front.jpg` | Front view of Red on its original 2020 frame, with the gantry at mid height, Z belts and motors visible, and no panel fitted on this side |
 | `2026-12-19_gantry-and-bed-from-front.jpg` | Gantry and bed plate seen from the front left. Cable chains and clips are on, and loose wires lie across the bed because they are not routed yet |
 | `2026-12-19_side-panel-fitted.jpg` | One rigid side panel fitted with round-head screws, with a cut-out at its rear edge. The mains inlet and rocker switch are on the rear upright at the left of the picture |
 | `2026-12-19_rear-electronics-bay-wide.jpg` | Rear electronics bay with the power off. Leviathan and its extension board with the Raspberry Pi on a DIN rail, the two LDO supplies below them, the solid-state relay and mains filter at the right, and mains distribution in the bottom trough |
@@ -12,7 +12,7 @@
 
 ## These photos show work in progress
 
-The 2026-12-19 photos were taken part way through the wiring. Mains terminals are uncovered, wires are loose on the bed and the layout may change. **They are a record of where the build was, not a reference design to copy.** Cover every mains terminal before you power a machine of your own, and see [`../wiring/power-and-safety.md`](../wiring/power-and-safety.md).
+The 2026-12-19 photos were taken part way through the wiring, and **they show the original 2020 frame. The 4040 frame is not built yet.** The electronics will move onto it, so the layout will change. Mains terminals are uncovered and wires are loose on the bed. **They are a record of where the build was, not a reference design to copy.** Cover every mains terminal before you power a machine of your own, and see [`../wiring/power-and-safety.md`](../wiring/power-and-safety.md).
 
 Anything the wiring pages say they read from a photo is a reading of a small label and is marked to be confirmed on the machine.
 

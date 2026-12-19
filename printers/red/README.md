@@ -51,8 +51,8 @@ Full cut list, height chain, panel sizes, drawings and open items are in [`frame
 | Height | 655 mm; floor ring underside at 105 mm, 490 mm clear to the top frame. Z travel stays on the 400 mm Z rails |
 | Joints | Blind joints plus 12 aluminium corner brackets on the **inside corners**, so the panels sit flat on the outside faces |
 | Panels | 3 mm rigid aluminium panels, bolted on with M5 button head screws into roll-in T-nuts. Sides and back, front is a door. 3 mm aluminium sheet under the bottom frame |
-| Squareness | Within about 0.2 mm (measured). Recheck after final tightening |
-| Rails | Standard Voron linear rails (MGN12H), aligned to the frame with a dial indicator |
+| Squareness | Within about 0.2 mm, from the owner's earlier notes. The 4040 frame is not built yet, so which frame this was measured on is **TBC**. Measure again on the 4040 frame and recheck after final tightening |
+| Rails | Standard Voron linear rails (MGN12H), to be aligned to the frame with a dial indicator when the 4040 frame is built |
 | Cut allowance | Each member cut +3 mm for machining |
 | Possible later | Silicone and lead shot in the extrusion channels, only after final assembly and shaper testing |
 
@@ -103,9 +103,9 @@ Open: bolt stagger at the uprights, the Moduism PG20 profile drawing before cutt
 
 ## Photos
 
-Progress photos from 2026-12-19, part way through the wiring. They are a record of where the build was, not a reference design: mains terminals are uncovered in them.
+Progress photos from 2026-12-19, part way through the wiring. **They show the original 2020 frame. The 4040 frame described above is not built yet**, and the electronics will move onto it. They are a record of where the build was, not a reference design: mains terminals are uncovered in them.
 
-![Front view of Red with the gantry at mid height and no panel fitted on this side](photos/2026-12-19_frame-and-gantry-front.jpg)
+![Front view of Red on its original 2020 frame, with the gantry at mid height and no panel fitted on this side](photos/2026-12-19_frame-and-gantry-front.jpg)
 
 ![Rear electronics bay with the Leviathan, Raspberry Pi, two LDO supplies, relay and mains filter, powered up](photos/2026-12-19_rear-electronics-bay-powered.jpg)
 
