@@ -14,6 +14,8 @@ Last updated: 2026-12-19. Items marked **TBC** are not confirmed yet.
 | Hotend cooling fan | 1 | Toolhead | **TBC** | **TBC** | EBB, **TBC** | |
 | Part-cooling blower, Eco Turbo kit | 1 | Toolhead | See below | PWM signal | **TBC** | In hand |
 
+In the 2026-12-19 progress photos, four round parts with blue labels sit one in each corner of the electronics bay frame. They look like the four Sunon MagLev fans, but the photos do not show the size or the voltage. A photo of the Eco Turbo control board, not published here, shows terminals marked TURBO, +FAN and POWER-. Match every wire to the maker's wiki below before powering it. **Read from photos, confirm**
+
 **Check the voltage on every fan label.** A 12 V fan on a 24 V header burns out within moments, and a 24 V fan on 12 V barely turns. MagLev fans come in several voltages, so do not assume.
 
 ## The Eco Turbo blower kit

@@ -4,7 +4,7 @@ Owner: Dean (South Africa). Red is the first printer in this repo.
 
 Goal: the highest acceleration and velocity the machine can hold without resonance artefacts, found by testing and tuning to measured data, one change at a time.
 
-Last updated: 2026-12-18. Items marked **TBC** are not confirmed yet.
+Last updated: 2026-12-19. Items marked **TBC** are not confirmed yet.
 
 ## Build in one line
 
@@ -21,6 +21,7 @@ Old Voron 2.4 350 being rebuilt into a custom, much stiffer 4040 frame, running 
 | [`components/kraken-v3-motors.md`](components/kraken-v3-motors.md) | The four motors: datasheet, how to identify them, planning estimates |
 | [`x-beam.md`](x-beam.md) | The milled X beam and the test planned for it |
 | [`wiring/`](wiring/README.md) | How Red is wired: overview diagram, power and safety, one page per board, fans, sensors, and a pin map |
+| [`photos/`](photos/README.md) | Progress photos with captions, and how each one is prepared before it goes in a public repo |
 | [`runs/README.md`](runs/README.md) | Test plan and run index |
 | [`changelog.md`](changelog.md) | Every change to the machine |
 
@@ -90,14 +91,25 @@ Open: bolt stagger at the uprights, the Moduism PG20 profile drawing before cutt
 | Controller | LDO Leviathan v1.3 with the Leviathan extension board (confirmed 2026-12-18) |
 | Host | Raspberry Pi 4B (4 GB), mounted on the Leviathan, USB to the controller |
 | Toolboard | BTT EBB36 v1.2 on CAN (owner, 2026-12-19). An earlier note said Gen 2, the latest statement is v1.2 |
-| PSUs | LDO LCP300-24D5 for 24 V (also has a 5 V output, unused for now, may power LEDs later) and an LDO LCP 48 300 W for 48 V. Both selectors set to 230 V |
+| PSUs | LDO LCP300-24D5 for 24 V (also has a 5 V output, unused for now, may power LEDs later) and an LDO LCP 48 300 W for 48 V. The labels in the 2026-12-19 photos read 100-240 V input and no selector is visible, so there is probably nothing to set (earlier note said "both selectors set to 230 V"; confirm on the machine) |
+| Mains side | From the 2026-12-19 photos, confirm: IEC inlet with a rocker switch, a 10 A filter module (label DA12-10A), an Omron G3NB-series SSR for the bed, orange lever connectors for distribution. No fuse is visible, **TBC**. See [`wiring/power-and-safety.md`](wiring/power-and-safety.md) |
 | Bed | 650 W AC heater, switched by an SSR |
 | Fans | 4x 5015 bed fans, 1 exhaust fan (4025 axial, make TBC, to be controlled from the chamber thermistor), CPAP (BTT/BIQU Eco Turbo kit), 4 Sunon MagLev fans on the electronics bay, 4 driver cooling fans blowing directly over the drivers, plus a fan on the controller MCU. Fans are fixed or off during resonance tests |
 | Screen | BTT 5 inch touchscreen (model TBC) |
 | Accelerometer | ADXL, bolted rigidly for each test, mount point recorded in every run |
-| Thermistors needed | 7: four motors, bed, chamber, hotend. Ports: 4 on the Leviathan, 2 on the extension, 1 on the EBB. Still one short. Options: drop one motor thermistor, or add a Pico as an extra MCU |
+| Thermistors needed | 7: four motors, bed, chamber, hotend. Ports as noted: 4 on the Leviathan, 2 on the extension, 1 on the EBB. That adds up to 7, which matches the 7 needed, yet an earlier note said one short. **TBC:** count the ports that are really free. If one is short, the options are to drop one motor thermistor or add a Pico as an extra MCU |
 
 **TBC:** the controller's 3.3 V rail failed earlier after the CPAP signal wires were connected with reversed polarity on FAN0 (jumper set to 5 V). Confirm whether that board was repaired or replaced, and that the Leviathan in the table above is the board in the machine now.
+
+## Photos
+
+Progress photos from 2026-12-19, part way through the wiring. They are a record of where the build was, not a reference design: mains terminals are uncovered in them.
+
+![Front view of Red with the gantry at mid height and no panel fitted on this side](photos/2026-12-19_frame-and-gantry-front.jpg)
+
+![Rear electronics bay with the Leviathan, Raspberry Pi, two LDO supplies, relay and mains filter, powered up](photos/2026-12-19_rear-electronics-bay-powered.jpg)
+
+All photos, with captions and how they were prepared, are in [`photos/`](photos/README.md).
 
 ## Toolhead parts on hand
 

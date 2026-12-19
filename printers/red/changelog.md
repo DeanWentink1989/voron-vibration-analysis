@@ -12,6 +12,7 @@ One entry per change, newest at the bottom. Log the change here before the next 
 |---|---|
 | 2026-12-06 | First power-on. 24 V and 48 V PSUs wired and tested, controller and Pi powered. Firmware not flashed yet |
 | not recorded, after 2026-12-06 | Fault: CPAP (Eco Turbo kit) signal wires connected with reversed polarity on FAN0, jumper set to 5 V. The controller's 3.3 V rail died (3.3 V LED off, Klipper "mcu unable to connect"). Board powered down for diagnosis. Outcome to be confirmed |
+| 2026-12-19 | Progress photos added to [`photos/`](photos/README.md): electronics bay wired and powered (indicator lights on), one side panel fitted, gantry and bed plate in place. Wiring is not finished in them (loose wires on the bed, mains terminals uncovered). Which frame is in the photos is for the owner to confirm |
 
 ## Notes carried over from the build so far
 

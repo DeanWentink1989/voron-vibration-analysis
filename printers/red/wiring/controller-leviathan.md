@@ -39,6 +39,16 @@ Fill these rows in from the printer configuration. The finished list goes in the
 | USB to the Raspberry Pi | | | Stated |
 | Controller MCU fan | | | **TBC** |
 
+## Read from the 2026-12-19 progress photos
+
+Small print read from a photo. Confirm each point on the machine.
+
+- The extension board's silkscreen reads "Leviathan expansion board V1.1".
+- The main board has two blade fuses near its power input. Their markings look like 7.5 and 10. What each protects is in the maker's documents.
+- About eight motor cables run to headers along the top edge. Silkscreen labels such as STEPPER-0, STEPPER-1, STEPPER-2 and HV-STEPPER can be seen, but the photo does not show which motor goes to which header. The motor rows above stay **TBC** until the printer configuration is added to the [pin map](pin-map.md).
+- The Raspberry Pi sits on the board with a USB cable to it, as stated.
+- The photos are in [`../photos/`](../photos/README.md).
+
 ## History worth knowing
 
 Earlier, the controller's 3.3 V rail failed (3.3 V LED off, Klipper "mcu unable to connect") after the Eco Turbo blower's signal wires were connected with reversed polarity on fan header FAN0, with the header's voltage jumper set to 5 V. Whether that board was repaired or replaced, and that the board in the machine now is the v1.3 in the table above, is **TBC**. The BTT wiki warns that the blower kit's signal input is not a ground: see [`fans-and-cooling.md`](fans-and-cooling.md). Whether that is related is not known.
