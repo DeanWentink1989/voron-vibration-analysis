@@ -63,7 +63,7 @@ Open: bolt stagger at the uprights, the Moduism PG20 profile drawing before cutt
 | Item | Spec |
 |---|---|
 | Gantry | LDO Monolith CNC, all-wheel drive (AWD), four XY motors all mounted pointing up. See [`components/monolith-awd-gantry.md`](components/monolith-awd-gantry.md) |
-| Belts | 9 mm Gates RF. Monolith publishes no fixed Hz figure for 9 mm. They point to the Luke's Lab belt tension calculator. Start near 110 Hz (the standard Voron figure for 6 mm belts, a starting point only) and tune from tests |
+| Belts | 9 mm Gates RF on the gantry and on Z. Monolith publishes no fixed Hz figure for 9 mm. They point to the Luke's Lab belt tension calculator. Start near 110 Hz (the standard Voron figure for 6 mm belts, a starting point only) and tune from tests |
 | Pulleys | 20T (TBC) |
 | X rail preload | Z1 preferred. Monolith suggests the highest preload on X. Z0 is the fallback if drag is a problem |
 | Y rail preload | Z0, since belt tension preloads them |
@@ -88,10 +88,11 @@ Open: bolt stagger at the uprights, the Moduism PG20 profile drawing before cutt
 |---|---|
 | Controller | LDO Leviathan v1.3 with the Leviathan extension board (confirmed 2026-12-18) |
 | Host | Raspberry Pi 4B (4 GB), mounted on the Leviathan, USB to the controller |
-| Toolboard | EBB, Gen 1 v1.1 or v1.2 (TBC) on CAN. An earlier note said EBB36 Gen 2, confirm which is fitted |
+| Toolboard | BTT EBB36 v1.2 on CAN (owner, 2026-12-19). An earlier note said Gen 2, the latest statement is v1.2 |
 | PSUs | LDO LCP300-24D5 for 24 V (also has a 5 V output, unused for now, may power LEDs later) and an LDO LCP 48 300 W for 48 V. Both selectors set to 230 V |
 | Bed | 650 W AC heater, switched by an SSR |
-| Fans | 4x 5015 bed fans, 1 exhaust fan (to be controlled from the chamber thermistor), CPAP (BTT/BIQU Eco Turbo kit), 2 electronics fans, plus a fan on the controller MCU. Fans are fixed or off during resonance tests |
+| Fans | 4x 5015 bed fans, 1 exhaust fan (4025 axial, make TBC, to be controlled from the chamber thermistor), CPAP (BTT/BIQU Eco Turbo kit), 4 Sunon MagLev fans on the electronics bay, 4 driver cooling fans blowing directly over the drivers, plus a fan on the controller MCU. Fans are fixed or off during resonance tests |
+| Screen | BTT 5 inch touchscreen (model TBC) |
 | Accelerometer | ADXL, bolted rigidly for each test, mount point recorded in every run |
 | Thermistors needed | 7: four motors, bed, chamber, hotend. Ports: 4 on the Leviathan, 2 on the extension, 1 on the EBB. Still one short. Options: drop one motor thermistor, or add a Pico as an extra MCU |
 
@@ -99,7 +100,7 @@ Open: bolt stagger at the uprights, the Moduism PG20 profile drawing before cutt
 
 ## Toolhead parts on hand
 
-Toolhead is **undecided**. Parts on hand: Sherpa Mini extruder, Triangle Labs CHC XL hotend (air cooled), CPAP, EBB toolboard. Monolith compatible toolheads that list Sherpa Mini support include A4T, Burninator and Xol. The CHC XL is not confirmed on any of them.
+Toolhead is **undecided**. Parts on hand: Sherpa Mini extruder, Triangle Labs CHC XL hotend (air cooled), CPAP, EBB36 v1.2 toolboard. Monolith compatible toolheads that list Sherpa Mini support include A4T, Burninator and Xol. The CHC XL is not confirmed on any of them.
 
 ## Test plan
 
