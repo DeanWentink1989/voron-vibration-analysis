@@ -26,6 +26,11 @@ What this repository builds on, what each licence says, and what is done with it
 | [BTT wiki page for the Eco Turbo Kit](https://global.bttwiki.com/Eco%20Turbo%20Kit.html) | BigTreeTech | Site terms not reviewed | Linked. The warnings are restated in our own words, its pictures are not copied, and only the Klipper setting values it suggests are quoted |
 | Retailer listings for the LDO power supplies ([24 V](https://west3d.com/products/ldo-lcp300-24d5-compact-power-supply-psu), [48 V](https://west3d.com/products/ldo-lcp300-48-300w-48v-compact-power-supply-psu)) | The retailer, quoting LDO | Site terms not reviewed | Specification figures quoted with links. The listings are not copied |
 | Documentation for the TMC5160, Raspberry Pi 4B, Klipper and KlipperScreen | Analog Devices, Raspberry Pi Ltd, and the Klipper and KlipperScreen projects | Not reviewed | Linked only |
+| [Doom-Cube](https://github.com/natewalck/Doom-Cube) and [DoomCube-2](https://github.com/FrankenVoron/DoomCube-2) | Their authors | GPL-3.0 on both repository pages | Linked and described in our own words. No files copied. Anyone copying their CAD takes on GPL-3.0 |
+| Forum threads: [Voron](https://forum.vorondesign.com), [Duet3D](https://forum.duet3d.com), [Carbide 3D](https://community.carbide3d.com), [Zen3D](https://forum.zen3d.hu) | The posters and the forum owners | Site terms not reviewed | Linked and summarised briefly. No posts or images copied, no usernames used |
+| [Applied Sciences 12(9) 4514](https://mdpi.com/2076-3417/12/9/4514) | The paper's authors and MDPI | Licence not checked | Linked. Findings described in our own words with the figures needed to identify them |
+| [Shake&Tune](https://github.com/Frix-x/klippain-shaketune) | Frix-x and contributors | GPL-3.0 | Linked as the analysis tool many Klipper users run. No code copied |
+| [3M panel bonding page](https://www.3m.co.uk/3M/en_GB/bonding-and-assembly-uk/applications/panel-to-frame-stiffener-to-panel/) | 3M | Site terms not reviewed | Linked. No claims from it are repeated beyond what the page says |
 
 If you think something here is wrongly credited, or you own it and want it changed or removed, open an issue or message the owner through GitHub. It will be dealt with promptly.
 

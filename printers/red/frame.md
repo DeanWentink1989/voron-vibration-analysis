@@ -154,6 +154,10 @@ Source: the PG20 section table of Modular Assembly Technology SA (Moduism), supp
 8. **Electrical:** earth all extrusions and metal panels with a dedicated earth lug. Anodised aluminium is not a reliable earth path. Have the mains wiring checked by a qualified person.
 9. **Z rails and belts:** the 400 mm rails are unchanged, but check the belt length against the final Z drive layout.
 
+## Research
+
+What others have published on 4040 frames, the Doom Cube and panels, estimates of where the frame's weak points are, and a staged plan for measuring each piece: [`frame-research.md`](frame-research.md).
+
 ## Later ideas
 
 - **X beam.** A milled slotted aluminium channel is in hand and will be tested as its own run after the frame tests ([`x-beam.md`](x-beam.md)). A 20x20x1.25 mm hollow aluminium tube, 430 mm long, is a second option to cut moving mass.

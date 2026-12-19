@@ -16,6 +16,7 @@ Old Voron 2.4 350 being rebuilt into a custom, much stiffer 4040 frame, running 
 |---|---|
 | [`bom.md`](bom.md) | Bill of materials by system, with what is decided and what is not |
 | [`frame.md`](frame.md) | The custom frame: design, drawings, open items |
+| [`frame-research.md`](frame-research.md) | Published 4040 and Doom Cube frames, where the weak points are likely to be, and the staged tests |
 | [`build/cut-list.pdf`](build/cut-list.pdf), [`build/assembly-manual.pdf`](build/assembly-manual.pdf) | Workshop sheets for the frame |
 | [`components/monolith-awd-gantry.md`](components/monolith-awd-gantry.md) | The LDO Monolith AWD gantry: specs, official documents, what to check |
 | [`components/kraken-v3-motors.md`](components/kraken-v3-motors.md) | The four motors: datasheet, how to identify them, planning estimates |
