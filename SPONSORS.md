@@ -26,6 +26,10 @@ LDO Motors, Phaetus and Mellow support this project, and the owner has a relatio
 - **One change at a time.** A part is tested by changing it and nothing else, repeating the run, and reporting the change with its spread. A shift smaller than the repeat spread is reported as "no measurable change".
 - **A build others can follow.** The [build guide](docs/build-guide.md), the bill of materials and the workshop sheets are written so that someone else can build the same machine.
 
+## About the maintainer
+
+The project is run by a Category II vibration analyst. That is a personal qualification in machinery vibration analysis. It does not make this project's measurements certified or accredited, which is why every result is published with its raw data, checksums and repeat spread so that anyone can check it.
+
 ## Working with the project
 
 If you make parts, boards, motors or materials and would like to see how they behave in a rigid, well-instrumented machine, open an issue or a discussion on this repository. A part is tested the same way as everything else here, and the method and raw data are in the repository.

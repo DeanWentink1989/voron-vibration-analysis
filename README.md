@@ -6,6 +6,8 @@ The parts of a standard Voron 2.4 350 are rebuilt into a custom frame made from 
 
 This repo holds the measured results, the frame drawings, and the reports to show full results. It is also a build guide: everything needed to build the same machine, with its status written down honestly.
 
+Maintained by a Category II vibration analyst. That is a personal qualification, and the measurements themselves are not certified or accredited: every result comes with its raw data so you can check it.
+
 ![Frame front view with dimensions](printers/red/drawings/frame-elevation.png)
 
 ## Start here
