@@ -63,6 +63,7 @@ The top of every `notes.md` is a block of `key: value` lines between two `---` l
 | `motor` | Run current in A RMS, supply voltage, TMC mode, microsteps |
 | `temperatures_c` | Ambient, bed, hotend, chamber, and motor temperatures if logged |
 | `software` | Klipper commit, config commit |
+| `analysis_tool` | The tool that made the graphs and shaper numbers, with its version, for example `wobblescope v0.4.4` or `klipper calibrate_shaper`. Compare only numbers from the same tool |
 | `repeats` | How many repeats, and whether the sensor was removed and refitted between them |
 
 ## Units and conventions

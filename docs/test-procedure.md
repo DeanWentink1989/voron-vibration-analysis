@@ -29,6 +29,7 @@ Record these in every run's notes. They are part of the result.
 - Cable routed so that it cannot pull or rattle against the part being measured.
 - Belt tension in Hz, measured with the same method and the same belt span every time.
 - Klipper commit and config commit, so the software state is known.
+- The analysis tool and its version, for example Klipper's `calibrate_shaper` or Wobblescope v0.4.4. Numbers from different tools are never compared with each other, because their damping and shaper figures are worked out differently. See [`wobblescope.md`](wobblescope.md).
 
 ## Conditions
 
@@ -45,7 +46,7 @@ Record these in every run's notes. They are part of the result.
 4. For raw data, run `TEST_RESONANCES AXIS=X OUTPUT=raw_data` (and `AXIS=Y`). Raw data lets this repo's tool compute the spectrum itself and compare runs on equal terms.
 5. Copy the files from `/tmp` on the host (`raw_data_x_*.csv`, `resonances_x_*.csv`, `calibration_data_x_*.csv`) into the run's `data/` folder, rename them per [`data-standard.md`](data-standard.md), and make `SHA256SUMS`.
 6. Repeat steps 3 and 4 at least twice more. Refit the accelerometer before one of the repeats.
-7. Make the graph on the host, for example: `~/klipper/scripts/calibrate_shaper.py /tmp/resonances_x_*.csv -o shaper_calibrate_x.png`. Put the PNGs in `graphs/`.
+7. Make the graph on the host, for example: `~/klipper/scripts/calibrate_shaper.py /tmp/resonances_x_*.csv -o shaper_calibrate_x.png`. Put the PNGs in `graphs/`. Optional: import the same raw files into Wobblescope for a second view, following [`wobblescope.md`](wobblescope.md), and record its version.
 8. Run the repo's tool for the peak table and the overlay against the previous run:
    `python3 tools/analyse_resonance.py compare <previous> <this> --labels previous this -o analysis/compare_x.png --json analysis/peaks_x.json`
 9. Fill in `notes.md` from `templates/run-notes.md`: what changed, mount point, belt tension in Hz, rail preload, run current and voltage, shaper results and peaks.

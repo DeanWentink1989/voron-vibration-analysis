@@ -91,7 +91,7 @@ Proposed staged plan. It splits runs 3 and 4 of [`runs/README.md`](runs/README.m
 At each stage record:
 
 1. **Tap test.** The accelerometer fixed to a top corner, 3,200 Hz as in [`docs/test-procedure.md`](../../docs/test-procedure.md). Three taps at each of the four top corners with a plastic or rubber hammer, gantry parked in the centre. Record the peak frequencies with [`tools/analyse_resonance.py`](../../tools/analyse_resonance.py). Decay rate (damping) is not computed by the tool yet, and I can add it if you want it.
-2. **Klipper resonance test** on X and Y at the centre and at the four corners of the bed, fans off or fixed.
+2. **Klipper resonance test** on X and Y at the centre and at the four corners of the bed, fans off or fixed. Wobblescope can record the toolhead and a frame corner in the same sweep ([`docs/wobblescope.md`](../../docs/wobblescope.md)).
 3. **Static racking test** from F0 to F4. Apply a known sideways load at a top corner, for example weights over a pulley, and read a dial indicator at the same corner and at the base. Use enough load to move the dial by at least 10 divisions. Result in N per mm.
 4. **Mass** on the scale at each stage.
 5. **Diagonals and squareness** at each stage, and again a week later.

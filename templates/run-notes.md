@@ -34,6 +34,7 @@ x_beam: stock | milled | tube
 software:
   klipper_commit:
   config_commit:
+analysis_tool: klipper calibrate_shaper | wobblescope vX.Y.Z | shake&tune vX.Y.Z
 repeats:
   count: 3
   sensor_refitted_between: yes | no

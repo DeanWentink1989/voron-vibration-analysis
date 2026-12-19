@@ -121,6 +121,7 @@ docs/
   data-standard.md        how data is stored, repeats, what counts as a difference
   glossary.md             terms in plain words
   first-test.md           your first measurement, from wiring to a graph
+  wobblescope.md          using Wobblescope with the test method, and how to install it safely
   assets/                 images used by the repository itself, such as the social preview card
   maintenance.md          weekly and monthly checks to keep the project accurate and legal to publish
 tools/

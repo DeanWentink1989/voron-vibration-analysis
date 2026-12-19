@@ -30,6 +30,7 @@ What this repository builds on, what each licence says, and what is done with it
 | Forum threads: [Voron](https://forum.vorondesign.com), [Duet3D](https://forum.duet3d.com), [Carbide 3D](https://community.carbide3d.com), [Zen3D](https://forum.zen3d.hu) | The posters and the forum owners | Site terms not reviewed | Linked and summarised briefly. No posts or images copied, no usernames used |
 | [Applied Sciences 12(9) 4514](https://mdpi.com/2076-3417/12/9/4514) | The paper's authors and MDPI | Licence not checked | Linked. Findings described in our own words with the figures needed to identify them |
 | [Shake&Tune](https://github.com/Frix-x/klippain-shaketune) | Frix-x and contributors | GPL-3.0 | Linked as the analysis tool many Klipper users run. No code copied |
+| [Wobblescope](https://github.com/mjonuschat/wobblescope) | Its author and contributors | GPL-3.0-or-later, per its repository page | An optional analysis tool the project owner runs on his own printer. Linked and described in our own words. No code or documentation copied. Graphs made with it are credited |
 | [3M panel bonding page](https://www.3m.co.uk/3M/en_GB/bonding-and-assembly-uk/applications/panel-to-frame-stiffener-to-panel/) | 3M | Site terms not reviewed | Linked. No claims from it are repeated beyond what the page says |
 
 If you think something here is wrongly credited, or you own it and want it changed or removed, open an issue or message the owner through GitHub. It will be dealt with promptly.
