@@ -68,6 +68,7 @@ Start at [`docs/build-guide.md`](docs/build-guide.md): the build in twelve stage
 | Workshop sheets (A4 PDF) | [cut list and machining sheet](printers/red/build/cut-list.pdf), [assembly manual](printers/red/build/assembly-manual.pdf) |
 | Gantry and motors | [Monolith AWD gantry](printers/red/components/monolith-awd-gantry.md), [Kraken V3 motors](printers/red/components/kraken-v3-motors.md) |
 | Every part, with its status | [`printers/red/bom.md`](printers/red/bom.md) |
+| How it is wired, and a first power-on checklist | [`printers/red/wiring/`](printers/red/wiring/README.md) |
 | Lightweight X beam | [`printers/red/x-beam.md`](printers/red/x-beam.md) |
 | Terms explained | [`docs/glossary.md`](docs/glossary.md) |
 

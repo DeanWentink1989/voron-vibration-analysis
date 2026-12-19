@@ -8,7 +8,7 @@ An independent community project. It is not made, approved or endorsed by Voron 
 
 ## Third-party material
 
-What this repository builds on, what each licence says, and what is done with it. Checked on 2026-12-18. The rule throughout: **link to other people's documents, do not copy them.**
+What this repository builds on, what each licence says, and what is done with it. Checked on 2026-12-18 and 2026-12-19. The rule throughout: **link to other people's documents, do not copy them.**
 
 | Material | Owner | Licence or terms | What this repo does |
 |---|---|---|---|
@@ -21,6 +21,11 @@ What this repository builds on, what each licence says, and what is done with it
 | Fonts inside the PDF sheets | DejaVu, Liberation | DejaVu licence (free, allows embedding), SIL Open Font License | Small subsets embedded in the PDFs, which the licences allow. Helvetica is a standard PDF font and is not embedded |
 | PG20 extrusion catalogue and profile drawings | Modular Assembly Technology SA (Moduism) | Website terms reserve all rights in the content and grant no licence | Part numbers and a few section figures, supplied by the project owner, are quoted to identify the parts and the source is named. Their drawings, CAD files, catalogue pages and images are not copied |
 | [LDO motor product page](https://ldomotion.com/products/ldo42sth482504ah) | LDO Motors | Site terms not reviewed | Specification figures quoted with a link. The page is not copied |
+| [Leviathan controller repository](https://github.com/MotorDynamicsLab/Leviathan): schematics, manual | LDO Motors and the Leviathan designers | GPL-3.0, seen on a stored copy dated 2026-09-28 (recheck before relying on it) | Linked only. Schematics and pin tables are not copied. The wiring pages record only what Red uses |
+| [BTT EBB repository](https://github.com/bigtreetech/EBB): toolboard pinout images | BigTreeTech | No licence shown, seen on a stored copy dated 2026-12-17, so all rights are reserved | Linked only. The pinout images are not copied |
+| [BTT wiki page for the Eco Turbo Kit](https://global.bttwiki.com/Eco%20Turbo%20Kit.html) | BigTreeTech | Site terms not reviewed | Linked. The warnings are restated in our own words, its pictures are not copied, and only the Klipper setting values it suggests are quoted |
+| Retailer listings for the LDO power supplies ([24 V](https://west3d.com/products/ldo-lcp300-24d5-compact-power-supply-psu), [48 V](https://west3d.com/products/ldo-lcp300-48-300w-48v-compact-power-supply-psu)) | The retailer, quoting LDO | Site terms not reviewed | Specification figures quoted with links. The listings are not copied |
+| Documentation for the TMC5160, Raspberry Pi 4B, Klipper and KlipperScreen | Analog Devices, Raspberry Pi Ltd, and the Klipper and KlipperScreen projects | Not reviewed | Linked only |
 
 If you think something here is wrongly credited, or you own it and want it changed or removed, open an issue or message the owner through GitHub. It will be dealt with promptly.
 

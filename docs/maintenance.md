@@ -14,7 +14,7 @@ A short routine so the repository stays accurate, legal to publish and safe. Dat
 ## Every month
 
 1. **Upstream licences.** Open each licence in the table in [`NOTICE.md`](../NOTICE.md) and confirm it has not changed. Add anything newly used.
-2. **Nothing copied.** No manual, CAD, drawing, datasheet or image from another project has been added to this repository.
+2. **Nothing copied.** No manual, CAD, drawing, datasheet, pinout, schematic or image from another project or maker has been added to this repository. The wiring pages (`printers/red/wiring/`) must hold only our own tables and our own drawing, with links to the makers' documents.
 3. **Sponsors.** Each sponsor line is still true. A disclosure sits near every page that describes a sponsor's product. The nature of each sponsor's support is stated if the owner has confirmed it.
 4. **Names and logos.** No company logo has been added. The no-affiliation statement is still in `NOTICE.md`.
 5. **Secrets and privacy.** Search the files and history for tokens, webhook URLs, email addresses and addresses. Check photo metadata. Confirm the owner's account settings (two-factor sign-in, email privacy, secret scanning and push protection).

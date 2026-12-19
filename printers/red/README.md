@@ -20,6 +20,7 @@ Old Voron 2.4 350 being rebuilt into a custom, much stiffer 4040 frame, running 
 | [`components/monolith-awd-gantry.md`](components/monolith-awd-gantry.md) | The LDO Monolith AWD gantry: specs, official documents, what to check |
 | [`components/kraken-v3-motors.md`](components/kraken-v3-motors.md) | The four motors: datasheet, how to identify them, planning estimates |
 | [`x-beam.md`](x-beam.md) | The milled X beam and the test planned for it |
+| [`wiring/`](wiring/README.md) | How Red is wired: overview diagram, power and safety, one page per board, fans, sensors, and a pin map |
 | [`runs/README.md`](runs/README.md) | Test plan and run index |
 | [`changelog.md`](changelog.md) | Every change to the machine |
 
