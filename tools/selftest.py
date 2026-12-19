@@ -15,6 +15,7 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import analyse_resonance as ar  # noqa: E402
+import chopper_sim as cs  # noqa: E402
 
 FS = 3200.0
 # (frequency Hz, damping ratio, gain). Peak |H| is gain / (2 * zeta): 10 for the first mode and 5 for
@@ -111,6 +112,30 @@ def main():
             ok &= check("unrecognised header rejected", False)
         except ValueError:
             ok &= check("unrecognised header rejected", True)
+
+    # --- chopper simulation: physics it must respect (not measured data) ---
+    kt = cs.kt_of(cs.MOTORS["2504"])
+    lane = cs.case("2504", 48.0, 1.4, alpha_deg=0.0, toff=3, tbl=2, hstrt=0, hend=6)
+    res = cs.run([lane], fe=500.0, n_cycles=1.25, settle=0.25)
+    ideal = kt * 1.4 * 2 ** 0.5
+    ok &= check("simulated torque at low speed is the ideal Kt x Ipk within 3 %",
+                abs(res["torque"][0] / ideal - 1) < 0.03, f"{res['torque'][0]:.3f} vs {ideal:.3f} N.m")
+    slow = cs.run([cs.case("2504", 48.0, 1.4)], fe=500.0, n_cycles=1.25, settle=0.25)["torque"][0]
+    best_fast = max(cs.run([cs.case("2504", 48.0, 1.4, a)], fe=3000.0, n_cycles=3.0, settle=0.5)["torque"][0]
+                    for a in (0, 30, 60))
+    ok &= check("pull-out torque falls by at least 10 % once the supply runs out", best_fast < 0.9 * slow,
+                f"{best_fast:.3f} vs {slow:.3f} N.m")
+    lo = cs.run([cs.case("2504", 24.0, 2.0, 40.0)], fe=1500.0, n_cycles=3.0, settle=0.5)["torque"][0]
+    hi = cs.run([cs.case("2504", 48.0, 2.0, 40.0)], fe=1500.0, n_cycles=3.0, settle=0.5)["torque"][0]
+    ok &= check("48 V gives more torque than 24 V at speed", hi > 1.3 * lo, f"{hi:.3f} vs {lo:.3f} N.m")
+    two = cs.run([cs.case("2504", 48.0, 1.4, 0, 3, 2), cs.case("2504", 48.0, 1.4, 0, 2, 2)],
+                 fe=50.0, n_cycles=0.03, settle=0.002, th0=-0.2)
+    ok &= check("a shorter off time raises the chopper frequency", two["f_chop"][1] > 1.15 * two["f_chop"][0],
+                f"{two['f_chop'][0]/1e3:.0f} to {two['f_chop'][1]/1e3:.0f} kHz")
+    rip = cs.run([cs.case("2504", 48.0, 1.4), cs.case("2804", 48.0, 1.4)],
+                 fe=50.0, n_cycles=0.03, settle=0.002, th0=-0.2)["ripple_pp"]
+    ok &= check("current ripple grows as inductance falls (2804 against 2504)", rip[1] > 1.8 * rip[0],
+                f"{rip[0]*1e3:.0f} and {rip[1]*1e3:.0f} mA")
 
     print("\nALL PASS" if ok else "\nFAILURES")
     return 0 if ok else 1

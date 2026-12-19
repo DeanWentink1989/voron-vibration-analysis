@@ -55,7 +55,7 @@ Sources: [Devil Design Kraken repository](https://github.com/D3vil-Design/Kraken
 
 1. **Find the thermistor type.** The Kraken range has used both PT1000 and ATC Semitec 104GT-2. The `sensor_type` in the Klipper config must match, or the temperature readings are wrong. Check the paperwork, or measure the resistance at room temperature: a PT1000 reads about 1 kΩ at 0 °C and about 1.1 kΩ at room temperature. The 104GT-2 reads about 100 kΩ at 25 °C.
 2. **Check the shaft against the gantry.** LDO's Monolith rule is a 5 mm shaft at least 37 mm long, supported on both sides, or an 8 mm shaft supported on one side. See [`monolith-awd-gantry.md`](monolith-awd-gantry.md).
-3. **Set the TMC current by hand.** Klipper's `run_current` is RMS. The motors on Red ran hot with `klipper_tmc_autotune`, so settings are set manually: spreadCycle, 16 microsteps with interpolation, about 1.4 A RMS to start, raised only if tests show the torque is needed, never above the rated current. See the Red README.
+3. **Set the TMC current by hand.** Klipper's `run_current` is RMS. The motors on Red ran hot with `klipper_tmc_autotune`, so settings are set manually: spreadCycle, 16 microsteps with interpolation, about 1.4 A RMS to start, raised only if tests show the torque is needed, never above the rated current. See the Red README, and [`../motor-driver-tuning.md`](../motor-driver-tuning.md) for the simulated torque and heat from 1.4 to 2.5 A and the order to test settings in.
 4. **Check the sense resistor value** in the driver config against the board documentation. A wrong value means the real current is not what is typed.
 
 ## Planning estimates for the 100,000 mm/s² target
@@ -81,7 +81,7 @@ Assumptions: 950 g moving mass (a planning figure, not weighed), 100,000 mm/s² 
 What it says:
 
 - At the target acceleration the motor's own rotor takes about as much torque as the whole toolhead does. A heavier-rotor motor costs acceleration.
-- Holding torque is the stand-still figure. Available torque falls as speed rises, so the real margin is smaller than 47 %. The torque-speed curve for this supply voltage is what to check.
+- Holding torque is the stand-still figure. Available torque falls as speed rises, so the real margin is smaller than 47 %. The torque-speed curve for this supply voltage is what to check: a simulated one is on [`../motor-driver-tuning.md`](../motor-driver-tuning.md), to be compared with measurement.
 - The voltage needed at speed is a lower bound: the datasheet gives no back-EMF constant, and back-EMF adds to it. That is why the XY motors run from 48 V.
 
 ## Used by

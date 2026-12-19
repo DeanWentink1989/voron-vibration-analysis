@@ -53,3 +53,18 @@ python3 tools/selftest.py
 ```
 
 Checks the analysis against synthetic signals whose peaks, widths and shifts are known exactly: it must find the peaks within 1 Hz, rank them correctly, recover the sample rate and measure a +10 % shift as +10 %. Nothing in it is measured data. Run it after any change to the analysis script.
+
+## `chopper_sim.py`, `stepper_estimates.py` and `frame_estimates.py`
+
+Calculation and simulation tools. **Their output is not measured data**: they show where to aim the tests. Each prints its assumptions. They need only numpy (and matplotlib for the figure).
+
+```
+python3 tools/stepper_estimates.py                       # torque, heat, voltage and step rate for a motor, by hand
+python3 tools/chopper_sim.py calibrate                   # shape check against Trinamic's worked example
+python3 tools/chopper_sim.py lowspeed --motor 2804       # current ripple and slow torque ripple at low speed
+python3 tools/chopper_sim.py torque --motor 2504 --plot out_dir   # pull-out torque against speed
+python3 tools/chopper_sim.py accel --motor 2504 --settings 2,1,0,6   # acceleration, time and distance
+python3 tools/frame_estimates.py                         # frame member and panel mode estimates
+```
+
+`chopper_sim.py` steps two motor phases in time on a model of a TMC5160-style chopper. What it models and what it leaves out are listed in the file's header and in [`printers/red/motor-driver-tuning.md`](../printers/red/motor-driver-tuning.md). Its current ripple is about 2.5 times smaller than Trinamic's own example, so use ripple figures to compare settings with each other. The hysteresis unit in amperes is an assumption (`--unit-scale`).

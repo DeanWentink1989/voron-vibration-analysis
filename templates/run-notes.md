@@ -19,10 +19,17 @@ rail_preload:
   x:
   y:
 motor:
+  model: 2504 | 2804 | other
   run_current_a_rms:
   supply_v:
   tmc_mode: spreadCycle | stealthChop
   microsteps:
+  interpolate: true | false
+driver:
+  chip: tmc5160 | tmc2209
+  sense_resistor_ohm:
+  globalscaler:        # from DUMP_TMC
+  chopper: {toff: , tbl: , hstrt: , hend: , tpfd: }
 temperatures_c:
   ambient:
   bed:

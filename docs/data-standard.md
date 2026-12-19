@@ -60,7 +60,8 @@ The top of every `notes.md` is a block of `key: value` lines between two `---` l
 | `accelerometer` | Model, mount point, mounting method, sample rate in Hz |
 | `belt_tension_hz` | Each belt, measured the same way every time |
 | `rail_preload` | X and Y rail preload codes |
-| `motor` | Run current in A RMS, supply voltage, TMC mode, microsteps |
+| `motor` | Motor model, run current in A RMS, supply voltage, TMC mode, microsteps, interpolation |
+| `driver` | Driver chip, sense resistor, `GLOBALSCALER` from `DUMP_TMC`, and the chopper registers (TOFF, TBL, HSTRT, HEND, TPFD). Needed to compare motor and driver tests |
 | `temperatures_c` | Ambient, bed, hotend, chamber, and motor temperatures if logged |
 | `software` | Klipper commit, config commit |
 | `analysis_tool` | The tool that made the graphs and shaper numbers, with its version, for example `wobblescope v0.4.4` or `klipper calibrate_shaper`. Compare only numbers from the same tool |

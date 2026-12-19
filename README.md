@@ -122,11 +122,14 @@ docs/
   glossary.md             terms in plain words
   first-test.md           your first measurement, from wiring to a graph
   wobblescope.md          using Wobblescope with the test method, and how to install it safely
-  assets/                 images used by the repository itself, such as the social preview card
+  assets/                 images used by the repository itself: the social preview card and simulation figures
   maintenance.md          weekly and monthly checks to keep the project accurate and legal to publish
 tools/
   analyse_resonance.py    peak tables and overlay graphs from Klipper CSV files
-  selftest.py             tests the tool against synthetic signals
+  selftest.py             tests the tools against synthetic signals and known physics
+  chopper_sim.py          simulation of motor current, chopper frequency and torque against speed (a model, not data)
+  stepper_estimates.py    hand calculations for a motor on a belt drive (estimates)
+  frame_estimates.py      frame member and panel mode estimates
 templates/
   run-notes.md            copy into each run folder as notes.md
   report.md               report template

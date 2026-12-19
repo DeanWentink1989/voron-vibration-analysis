@@ -11,7 +11,7 @@ Last updated: 2026-12-19. Items marked **TBC** are not confirmed yet.
 | XY motors | Four Kraken V3, all mounted pointing up. Details: [`kraken-v3-motors.md`](../components/kraken-v3-motors.md) | Owner |
 | Drivers | TMC5160, one per XY motor: [the chip's page](https://www.analog.com/en/products/tmc5160.html) | Owner's notes |
 | Motor supply | 48 V, see [`power-and-safety.md`](power-and-safety.md) | Owner |
-| Settings | Hand-calculated TMC settings, not the autotune plugin | Owner |
+| Settings | Hand-calculated TMC settings, not the autotune plugin. Working, simulation and test order: [`../motor-driver-tuning.md`](../motor-driver-tuning.md) | Owner |
 | Z motors | Count, type and drivers **TBC** | |
 
 ## Motor wiring table
