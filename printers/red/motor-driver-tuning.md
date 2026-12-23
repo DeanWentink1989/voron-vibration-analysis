@@ -25,7 +25,7 @@ Maximum torque, cool motors and silence cannot all be had at once. Torque goes w
 | [Klipper TMC5160 source](https://github.com/KevinOConnor/klipper/blob/master/klippy/extras/tmc5160.py) | Defaults, current maths, 12 MHz clock | Read |
 | [Klipper TMC docs](https://www.klipper3d.org/TMC_Drivers.html) and [pull request 4977](https://github.com/Klipper3d/klipper/pull/4977) | spreadCycle and interpolation advice | Read |
 | [Klipper forum: TMC5160.py hard sets CS to 31](https://klipper.discourse.group/t/tmc5160-py-hard-sets-cs-to-31-causing-chopper-hysteresis-issues/17655) | A forum user's claim about the 2804 at 48 V | Read. One user's claim, disputed in the thread |
-| [Leviathan v1.2 manual](https://cdn.shopify.com/s/files/1/1477/4314/files/Leviathan_V1.2_Manual.pdf) and a copy of [Klipper's example Leviathan config](https://the-tk.com/cgit/kutter/plain/config/generic-ldo-leviathan-v1.2.cfg) | Which chips are on the board, example settings | Read. No sense resistor value or current limit is published in the manual |
+| [Leviathan v1.2 manual](https://cdn.shopify.com/s/files/1/1477/4314/files/Leviathan_V1.2_Manual.pdf), a copy of [Klipper's example V1.2 config](https://the-tk.com/cgit/kutter/plain/config/generic-ldo-leviathan-v1.2.cfg), and retailer pages for the [V1.3](https://www.filastruder.com/products/ldo-leviathan-control-board) and the [expansion board](https://www.fabreeko.com/collections/ldo-bfcm/products/ldo-leviathan-expansion-board-adds-2-more-tmc5160) | Which chips are on the board, example settings | Read. The V1.2 manual is for an older revision. No sense resistor value or current limit is published in any of them |
 | [klipper_tmc_autotune motor database](https://raw.githubusercontent.com/andrewmcgr/klipper_tmc_autotune/main/motor_database.cfg) | 2804AH resistance and inductance | Read. Community figures, not LDO's |
 | Other forum threads and a tuning guide | Context only | See Sources |
 | A chopper auto-tuning project on GitHub and a Klipper issue on chopper registers | | **Not read.** The fetch service was rate-limited |
@@ -34,13 +34,13 @@ Maximum torque, cool motors and silence cannot all be had at once. Torque goes w
 
 | Item | Value | Source |
 |---|---|---|
-| Microcontroller | STM32F446 | Leviathan v1.2 manual. Clock not stated there |
-| Drivers | 2 x TMC5160 (24 to 48 V supply) and 5 x TMC2209 (24 V) | Manual |
-| Sense resistor | Not in the manual. Klipper's example config writes `0.075` for X and Y, which is also Klipper's default | **TBC.** Confirm from the board or LDO |
-| Example config | spreadCycle (`stealthchop_threshold: 0`), 32 microsteps, `interpolate: False`, `run_current: 0.8`, no `driver_` chopper fields | Klipper example config |
-| Version on Red | Not recorded. The expansion board photo reads "V1.1" | **TBC** |
+| Version on Red | Leviathan v1.3 with the expansion board, per the owner (see the [Red README](README.md)). The exact revision (1.3 or 1.3.1) and the board's state after the earlier 3.3 V fault are **TBC** | Owner |
+| Microcontroller | V1.3: STM32H743 (a retailer's feature list). The V1.2 manual says STM32F446. Clock not stated | Retailer page, V1.2 manual. **TBC** on the board itself |
+| Drivers | V1.3 main board: 2 x TMC5160 (24 to 48 V) and 5 x TMC2209 (24 V). The expansion board adds two more TMC5160, so four in all, one per XY motor | Retailer pages, owner |
+| Sense resistor | Not published in the manuals or pages I read. Klipper's example config for the V1.2 writes `0.075` for X and Y, which is also Klipper's default | **TBC.** Confirm from the board or LDO, for the main board and the expansion board separately |
+| Example config (V1.2) | spreadCycle (`stealthchop_threshold: 0`), 32 microsteps, `interpolate: False`, `run_current: 0.8`, no `driver_` chopper fields | Klipper example config |
 
-**Open point:** the board has two onboard 5160s and the four XY motors need four drivers. How the other two are driven (the expansion board, external drivers, or two motors sharing one driver) changes everything on this page, because two motors on one driver change the current and the inductance the driver sees. **TBC.**
+**Open point:** which motor is on which driver, and whether the main board and the expansion board use the same sense resistor. The sense resistor decides the real current for a given `run_current`. **TBC.** The V1.2 manual and example config describe an older revision: use them for the shape of the settings, not as facts about Red's board.
 
 Klipper's TMC5160 code sets `GLOBALSCALER` from `run_current` and the sense resistor, then picks `IRUN`. With a 0.075 ohm resistor that gives `GLOBALSCALER` of about 117 at 1.4 A, 167 at 2.0 A and 209 at 2.5 A, and `IRUN` comes out at 31. A forum author recommends keeping `GLOBALSCALER` above 128. I could not confirm that figure in the datasheet. It is one reason, among others, to prefer 2.0 A to 1.4 A.
 
@@ -172,7 +172,7 @@ Reasoning, so each line can be challenged:
 
 - `run_current`: the model says about 2.0 A for 100,000 mm/s². The datasheet's rated 2.5 A is the ceiling, not a target. Climb the ladder only while the motor temperature stays acceptable.
 - `stealthchop_threshold: 0`: spreadCycle gives more torque and, per Klipper's own measurement, stealthChop adds about 0.75 of a full step of positional lag. This is also Klipper's advice for accuracy.
-- `microsteps: 32`, `interpolate: False`: Klipper's documentation says the best accuracy is spreadCycle with interpolation off and 64 or 128 microsteps. A maintainer in the discussion was concerned that turning interpolation off can make steppers noisier. Test 16 with interpolation, 32 and 64 without. At 750 mm/s toolhead the worst-case step rate per motor on 20T is about 170,000 steps/s at 32 microsteps and 339,000 at 64 (estimate). Whether the Leviathan's STM32F446 manages 64 at that speed is not confirmed: run it and watch for "Timer too close".
+- `microsteps: 32`, `interpolate: False`: Klipper's documentation says the best accuracy is spreadCycle with interpolation off and 64 or 128 microsteps. A maintainer in the discussion was concerned that turning interpolation off can make steppers noisier. Test 16 with interpolation, 32 and 64 without. At 750 mm/s toolhead the worst-case step rate per motor on 20T is about 170,000 steps/s at 32 microsteps and 339,000 at 64 (estimate). Whether the Leviathan's microcontroller (an STM32H743 on the V1.3, per a retailer) manages 64 at that speed is not confirmed: run it and watch for "Timer too close".
 - `HSTRT 0, HEND 6`: the datasheet's effective hysteresis of about 4. Sweep HEND to 9 and 12 while watching chopper noise.
 - `TOFF`, `TBL`: the datasheet says TBL 1 or 2 for most uses and lowering TOFF raises the chopper frequency. Set B is the model's choice for staying near 25 kHz at speed.
 - `hold_current`: leave unset. Klipper's documentation says it is usually not worth it on the XY axes.
@@ -214,7 +214,7 @@ One change at a time, each with the repeats the [data standard](../../docs/data-
 
 ## What is not confirmed
 
-- Leviathan version, sense resistor, driver clock, and how the third and fourth XY motors are driven.
+- The Leviathan's exact revision, the sense resistor on the main board and on the expansion board, the driver clock, and which motor is on which driver.
 - The 2804AH's resistance, inductance and rotor inertia. The figures used are from a community database.
 - The hysteresis unit in amperes (a factor of three either way changes the low-speed conclusion from "irrelevant" to "important").
 - Whether lowering TOFF to 2 and TBL to 1 raises driver heat enough to matter. The model has no switching loss.
@@ -232,5 +232,5 @@ One change at a time, each with the repeats the [data standard](../../docs/data-
 - [Voron forum: 48 V steppers comparing results](https://forum.vorondesign.com/threads/48v-steppers-comparing-results.188) (sound only, no torque data)
 - [klipper_tmc_autotune](https://github.com/andrewmcgr/klipper_tmc_autotune) and its [motor database](https://raw.githubusercontent.com/andrewmcgr/klipper_tmc_autotune/main/motor_database.cfg)
 - [TMC driver tuning guide (MakerBogans wiki)](https://github.com/MakerBogans/docs/wiki/TMC-Driver-Tuning)
-- [Leviathan v1.2 manual](https://cdn.shopify.com/s/files/1/1477/4314/files/Leviathan_V1.2_Manual.pdf) and [Klipper's example config for it](https://the-tk.com/cgit/kutter/plain/config/generic-ldo-leviathan-v1.2.cfg)
+- [Leviathan v1.2 manual](https://cdn.shopify.com/s/files/1/1477/4314/files/Leviathan_V1.2_Manual.pdf) and [Klipper's example config for it](https://the-tk.com/cgit/kutter/plain/config/generic-ldo-leviathan-v1.2.cfg); retailer pages for the [Leviathan V1.3](https://www.filastruder.com/products/ldo-leviathan-control-board) and the [expansion board](https://www.fabreeko.com/collections/ldo-bfcm/products/ldo-leviathan-expansion-board-adds-2-more-tmc5160)
 - [LDO-42STH48-2504AH](https://ldomotion.com/products/ldo42sth482504ah) and a [retailer's page for the 2804AH](https://west3d.com/en-au/products/ldo-motors-42sth48-2804ah-super-speedy-super-power-high-temp-nema-17-stepper-motor-high-performance-high-temperature)
